@@ -1,0 +1,1308 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Math ThesisPulse</title>
+    <!-- Plus Jakarta Sans Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        // Clean purple (#4a1d7a) & orange (#f58220) typographic SVG fallback for math-usm.jpeg
+        function applyLogoFallback(img) {
+            if (!img || img.dataset.fallbackApplied) return;
+            img.dataset.fallbackApplied = "true";
+            const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 155">
+                <rect width="360" height="155" rx="10" fill="#ffffff"/>
+                <text x="195" y="42" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-weight="900" font-size="36" fill="#4a1d7a">MA<tspan fill="#f58220">T</tspan>H</text>
+                <rect x="14" y="52" width="118" height="70" fill="#4a1d7a"/>
+                <g stroke="#ffffff" stroke-width="4.5">
+                    <line x1="92" y1="52" x2="66" y2="122"/>
+                    <line x1="104" y1="52" x2="78" y2="122"/>
+                    <line x1="116" y1="52" x2="90" y2="122"/>
+                    <line x1="128" y1="52" x2="102" y2="122"/>
+                </g>
+                <text x="132" y="112" text-anchor="middle" font-family="Arial, sans-serif" font-weight="900" font-size="84" fill="#f58220" stroke="#4a1d7a" stroke-width="2">@</text>
+                <line x1="184" y1="52" x2="184" y2="122" stroke="#f58220" stroke-width="3"/>
+                <text x="262" y="116" text-anchor="middle" font-family="Impact, Arial Black, sans-serif" font-weight="900" font-size="78" letter-spacing="2" fill="#4a1d7a">USM</text>
+                <line x1="342" y1="52" x2="342" y2="122" stroke="#f58220" stroke-width="3"/>
+                <text x="210" y="144" text-anchor="middle" font-family="Consolas, monospace" font-weight="700" font-size="20" fill="#4a1d7a">https://<tspan fill="#f58220">math</tspan>.usm.my</text>
+            </svg>`;
+            img.src = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+        }
+
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        usm: {
+                            navy: '#0b2545',
+                            navyMid: '#133c6e',
+                            navyLight: '#19457a',
+                            navyDark: '#07172b',
+                            gold: '#d4af37',
+                            goldLight: '#e5c558',
+                        }
+                    }
+                }
+            }
+        };
+    </script>
+    <style>
+        /* Smooth animations & skeleton shimmer */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(16px) scale(0.98); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        @keyframes shimmer {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+        .animate-fade-in { animation: fadeIn 0.25s ease forwards; }
+        .animate-slide-up { animation: slideUp 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+        .skeleton-bar {
+            background: linear-gradient(90deg, rgba(148,163,184,0.18) 25%, rgba(148,163,184,0.32) 50%, rgba(148,163,184,0.18) 75%);
+            background-size: 200% 100%;
+            animation: shimmer 1.25s infinite;
+        }
+
+        /* Subtle scrollbars */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.38); border-radius: 9999px; }
+        ::-webkit-scrollbar-thumb:hover { background: rgba(148, 163, 184, 0.65); }
+
+        /* Institutional Logo Styles */
+        .login-logo {
+            max-height: 72px;
+            width: auto;
+            margin: 0 auto 14px;
+            display: block;
+            border-radius: 8px;
+            object-fit: contain;
+        }
+        .sidebar-logo-wrap {
+            background: #ffffff;
+            padding: 8px 12px;
+            border-radius: 10px;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+        }
+        .print-header {
+            display: none;
+        }
+
+        /* Ink-Saving Print Styles */
+        @media print {
+            .no-print { display: none !important; }
+            .print-header {
+                display: flex !important;
+                align-items: center;
+                gap: 14px;
+                margin-bottom: 12px;
+                padding-bottom: 10px;
+                border-bottom: 2px solid #0b2545;
+            }
+            body, main, #app-container, #scrollable-content {
+                height: auto !important;
+                overflow: visible !important;
+                background: #ffffff !important;
+                color: #000000 !important;
+                display: block !important;
+                padding: 0 !important;
+                margin: 0 !important;
+            }
+            .print-card {
+                box-shadow: none !important;
+                border: none !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                background: #ffffff !important;
+            }
+            table { width: 100% !important; border-collapse: collapse !important; }
+            th, td {
+                border: 1px solid #cbd5e1 !important;
+                color: #000000 !important;
+                background: #ffffff !important;
+                padding: 8px 10px !important;
+            }
+            /* Hide Action column on paper */
+            th:last-child, td:last-child { display: none !important; }
+            .print-badge {
+                border: 1px solid #334155 !important;
+                background: #ffffff !important;
+                color: #000000 !important;
+            }
+        }
+    </style>
+</head>
+<body class="bg-slate-100 dark:bg-[#0b1120] text-slate-900 dark:text-slate-100 font-sans antialiased h-screen overflow-hidden flex transition-colors duration-300">
+
+    <!-- ================= GLASSMORPHIC ADMIN LOGIN OVERLAY ================= -->
+    <div id="login-overlay" class="fixed inset-0 z-50 flex items-center justify-center p-5 bg-[radial-gradient(circle_at_top_right,#19457a,#0b2545_55%,#050f1d_100%)] overflow-y-auto">
+        <div class="w-full max-w-md bg-white/95 dark:bg-slate-900/95 backdrop-blur-xl rounded-2xl p-8 sm:p-10 shadow-2xl border-t-4 border-usm-gold animate-slide-up text-center my-auto">
+            <img src="math-usm.jpeg" alt="MATH @ USM Logo" class="login-logo" onerror="applyLogoFallback(this)">
+            <h2 class="text-2xl font-extrabold text-usm-navy dark:text-white tracking-tight">Math ThesisPulse</h2>
+            <p class="text-xs sm:text-sm font-bold text-usm-gold mt-1.5 tracking-wide">
+                School of Mathematical Sciences, USM
+            </p>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-2 mb-7">
+                Sign in to manage examiner panels &amp; final submissions
+            </p>
+
+            <!-- Live Admin Login Form -->
+            <form id="loginForm" class="space-y-4 text-left">
+                <div>
+                    <label for="loginUser" class="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1.5">
+                        Admin User ID
+                    </label>
+                    <input type="text" id="loginUser" required autocomplete="username" placeholder="Enter User ID"
+                        class="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-usm-gold/60 focus:border-usm-gold transition">
+                </div>
+                <div>
+                    <label for="loginPass" class="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1.5">
+                        Password
+                    </label>
+                    <input type="password" id="loginPass" required autocomplete="current-password" placeholder="••••••••"
+                        class="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-usm-gold/60 focus:border-usm-gold transition">
+                </div>
+
+                <button type="submit" id="loginBtn"
+                    class="w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-usm-navy to-usm-navyLight hover:brightness-110 text-white font-bold text-sm shadow-lg shadow-usm-navy/25 transition transform active:scale-[0.99] cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed">
+                    Sign In to Dashboard
+                </button>
+
+                <div id="loginError" class="hidden text-center text-xs font-semibold text-red-600 dark:text-red-400 bg-red-50 dark:bg-red-500/10 border border-red-200 dark:border-red-500/30 rounded-xl px-3.5 py-2.5">
+                    Incorrect User ID or Password.
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ================= CUSTOM CONFIRMATION MODAL ================= -->
+    <div id="confirmModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm no-print">
+        <div class="w-full max-w-md bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-2xl animate-slide-up">
+            <div class="flex items-start gap-3.5">
+                <div class="w-10 h-10 rounded-xl bg-usm-navy/10 dark:bg-usm-gold/15 text-usm-navy dark:text-usm-gold flex items-center justify-center shrink-0">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                    </svg>
+                </div>
+                <div>
+                    <h3 id="modalTitle" class="text-base font-extrabold text-slate-900 dark:text-white">Confirm Completion</h3>
+                    <p id="modalMessage" class="text-sm text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">
+                        Finalize this step? Automated email reminders for this student will stop immediately.
+                    </p>
+                </div>
+            </div>
+            <div class="flex justify-end gap-2.5 mt-6">
+                <button type="button" onclick="closeModal()"
+                    class="px-4 py-2.5 rounded-xl text-xs font-bold border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-700 transition cursor-pointer">
+                    Cancel
+                </button>
+                <button type="button" id="modalConfirmBtn"
+                    class="px-4 py-2.5 rounded-xl text-xs font-bold bg-usm-navy hover:bg-usm-navyLight text-white shadow-sm transition cursor-pointer">
+                    Yes, Confirm
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= TOAST NOTIFICATIONS ================= -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2.5 pointer-events-none no-print"></div>
+
+    <!-- ================= MOBILE SIDEBAR BACKDROP ================= -->
+    <div id="sidebar-backdrop" onclick="toggleSidebar(false)" class="fixed inset-0 z-30 bg-slate-950/50 backdrop-blur-xs hidden lg:hidden no-print"></div>
+
+    <!-- ================= MAIN APPLICATION SHELL ================= -->
+    <div id="app-container" class="hidden w-full h-full">
+
+        <!-- COLLAPSIBLE SIDEBAR -->
+        <aside id="sidebar" class="no-print fixed lg:static inset-y-0 left-0 z-40 w-[270px] bg-gradient-to-b from-usm-navy via-[#0f2f57] to-usm-navyDark text-white flex flex-col shrink-0 transform -translate-x-full lg:translate-x-0 transition-transform duration-300 shadow-xl lg:shadow-none">
+            <!-- Brand Header -->
+            <div class="logo-area px-5 py-5 border-b border-white/10 flex flex-col items-center text-center">
+                <div class="sidebar-logo-wrap">
+                    <img src="math-usm.jpeg" alt="MATH @ USM Logo" style="max-width: 175px; width: 100%; height: auto; display: block; object-fit: contain;" onerror="applyLogoFallback(this)">
+                </div>
+                <h2 class="text-[15px] font-extrabold tracking-wide text-white leading-snug">Math ThesisPulse</h2>
+                <p class="text-[11px] font-semibold text-usm-gold mt-1 leading-snug">School of Mathematical Sciences, USM</p>
+            </div>
+
+            <!-- Navigation Menu -->
+            <nav class="p-3.5 flex-1 overflow-y-auto space-y-1">
+                <div class="px-3 pt-2 pb-1.5 text-[10px] font-bold uppercase tracking-widest text-white/45">
+                    Stage 1: Examiner Panel
+                </div>
+                <button type="button" data-tab="dashboard" onclick="switchTab('dashboard')"
+                    class="nav-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-semibold transition cursor-pointer bg-white/15 text-white border-l-4 border-usm-gold">
+                    <span class="flex items-center gap-2.5">
+                        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>
+                        </svg>
+                        <span>Examiner Dashboard</span>
+                    </span>
+                    <span id="badge-initial" class="nav-count px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-usm-gold text-usm-navy">0</span>
+                </button>
+
+                <button type="button" data-tab="add" onclick="switchTab('add')"
+                    class="nav-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-semibold transition cursor-pointer text-white/75 hover:bg-white/10 hover:text-white border-l-4 border-transparent">
+                    <span class="flex items-center gap-2.5">
+                        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <circle cx="12" cy="12" r="10"/><path d="M12 8v8M8 12h8"/>
+                        </svg>
+                        <span>Add Examiner Track</span>
+                    </span>
+                </button>
+
+                <div class="px-3 pt-5 pb-1.5 text-[10px] font-bold uppercase tracking-widest text-white/45">
+                    Stage 2: Final Thesis
+                </div>
+                <button type="button" data-tab="final-dashboard" onclick="switchTab('final-dashboard')"
+                    class="nav-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-semibold transition cursor-pointer text-white/75 hover:bg-white/10 hover:text-white border-l-4 border-transparent">
+                    <span class="flex items-center gap-2.5">
+                        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/>
+                        </svg>
+                        <span>Final Dashboard</span>
+                    </span>
+                    <span id="badge-final" class="nav-count px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-white/15 text-white">0</span>
+                </button>
+
+                <button type="button" data-tab="final-add" onclick="switchTab('final-add')"
+                    class="nav-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-semibold transition cursor-pointer text-white/75 hover:bg-white/10 hover:text-white border-l-4 border-transparent">
+                    <span class="flex items-center gap-2.5">
+                        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M12 18v-6M9 15h6"/>
+                        </svg>
+                        <span>Add Final Track</span>
+                    </span>
+                </button>
+            </nav>
+
+            <!-- Sidebar Footer -->
+            <div class="px-5 py-4 border-t border-white/10 flex items-center justify-between text-xs text-white/55">
+                <span class="font-semibold">Math ThesisPulse v5.0</span>
+                <button type="button" onclick="logout()"
+                    class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-red-500 text-white font-semibold text-xs transition cursor-pointer">
+                    Log Out
+                </button>
+            </div>
+        </aside>
+
+        <!-- MAIN WORKSPACE -->
+        <main class="flex-1 flex flex-col h-full min-w-0 overflow-hidden">
+
+            <!-- TOP BAR -->
+            <header class="no-print h-[70px] bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 px-4 sm:px-7 flex items-center justify-between shrink-0 transition-colors gap-3">
+                <div class="flex items-center gap-3 min-w-0">
+                    <button type="button" onclick="toggleSidebar(true)" aria-label="Open menu"
+                        class="lg:hidden p-2 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+                        </svg>
+                    </button>
+                    <h1 id="page-title" class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white truncate">
+                        Examiner Evaluation Dashboard
+                    </h1>
+                </div>
+
+                <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+                    <!-- Dark / Light Mode Toggle -->
+                    <button type="button" onclick="toggleTheme()" title="Toggle Dark/Light Mode" id="themeBtn"
+                        class="w-9 h-9 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-usm-gold hover:border-usm-gold flex items-center justify-center transition cursor-pointer">
+                        <svg id="themeIcon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+                        </svg>
+                    </button>
+
+                    <!-- Admin User Pill -->
+                    <div class="flex items-center gap-2 pl-1.5 pr-3 py-1 rounded-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+                        <div id="avatarLetter" class="w-7 h-7 rounded-full bg-gradient-to-br from-usm-navy to-usm-navyLight text-white flex items-center justify-center text-xs font-extrabold border border-usm-gold/60">
+                            A
+                        </div>
+                        <span id="displayUsername" class="hidden md:inline text-xs font-bold text-slate-700 dark:text-slate-200">Admin</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- SCROLLABLE CONTENT AREA -->
+            <div id="scrollable-content" class="flex-1 overflow-y-auto p-4 sm:p-7 space-y-6">
+
+                <!-- ==================== VIEW 1: EXAMINER DASHBOARD ==================== -->
+                <section id="view-dashboard" class="view-section animate-fade-in space-y-5">
+                    <!-- KPI Cards -->
+                    <div class="no-print grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+                        <div class="relative overflow-hidden bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm hover:-translate-y-0.5 transition">
+                            <div class="absolute inset-y-0 left-0 w-1.5 bg-usm-navy dark:bg-usm-gold"></div>
+                            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Total Tracked</div>
+                            <div id="init-stat-total" class="text-3xl font-extrabold text-slate-900 dark:text-white mt-1.5">0</div>
+                            <div class="text-xs text-slate-400 dark:text-slate-500 mt-1">Examiner evaluations</div>
+                        </div>
+                        <div class="relative overflow-hidden bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm hover:-translate-y-0.5 transition">
+                            <div class="absolute inset-y-0 left-0 w-1.5 bg-amber-500"></div>
+                            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Pending Review</div>
+                            <div id="init-stat-pending" class="text-3xl font-extrabold text-amber-600 dark:text-amber-400 mt-1.5">0</div>
+                            <div class="text-xs text-slate-400 dark:text-slate-500 mt-1">Awaiting examiner report</div>
+                        </div>
+                        <div class="relative overflow-hidden bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm hover:-translate-y-0.5 transition">
+                            <div class="absolute inset-y-0 left-0 w-1.5 bg-red-500"></div>
+                            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Urgent / Overdue</div>
+                            <div id="init-stat-urgent" class="text-3xl font-extrabold text-red-600 dark:text-red-400 mt-1.5">0</div>
+                            <div class="text-xs text-slate-400 dark:text-slate-500 mt-1">Due within 14 days</div>
+                        </div>
+                        <div class="relative overflow-hidden bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm hover:-translate-y-0.5 transition">
+                            <div class="absolute inset-y-0 left-0 w-1.5 bg-emerald-500"></div>
+                            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Evaluated</div>
+                            <div id="init-stat-done" class="text-3xl font-extrabold text-emerald-600 dark:text-emerald-400 mt-1.5">0</div>
+                            <div class="text-xs text-slate-400 dark:text-slate-500 mt-1">Completed reviews</div>
+                        </div>
+                    </div>
+
+                    <!-- Animated Completion Rate Bar -->
+                    <div class="no-print bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-5 border border-slate-200 dark:border-slate-800 shadow-sm">
+                        <div class="flex items-center justify-between text-xs font-bold mb-2.5">
+                            <span class="text-slate-700 dark:text-slate-200">Examiner Evaluation Completion Rate</span>
+                            <span id="init-progress-text" class="text-emerald-600 dark:text-emerald-400 font-extrabold">0%</span>
+                        </div>
+                        <div class="h-2.5 w-full bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden border border-slate-200/70 dark:border-slate-700">
+                            <div id="init-progress-bar" class="h-full rounded-full bg-gradient-to-r from-emerald-500 to-teal-400 transition-all duration-700 ease-out" style="width: 0%"></div>
+                        </div>
+                    </div>
+
+                    <!-- Live Tracking Table Card -->
+                    <div class="print-card bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+                        <div class="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
+                            <div class="w-full print:w-full">
+                                <div class="print-header">
+                                    <img src="math-usm.jpeg" alt="MATH @ USM Logo" style="height: 48px; width: auto; object-fit: contain;" onerror="applyLogoFallback(this)">
+                                    <div>
+                                        <div class="text-base font-extrabold text-black">Math ThesisPulse</div>
+                                        <div class="text-xs font-semibold text-slate-700">School of Mathematical Sciences, USM — Stage 1: Examiner Evaluation Tracking</div>
+                                    </div>
+                                </div>
+                                <h3 class="text-base font-extrabold text-slate-900 dark:text-white no-print">Live Examiner Tracking</h3>
+                            </div>
+                            <div class="no-print flex flex-wrap items-center gap-2">
+                                <button type="button" onclick="exportCSV('initial')"
+                                    class="px-3 py-1.5 rounded-xl text-xs font-bold border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:border-usm-gold transition cursor-pointer">
+                                    ⬇ Export CSV
+                                </button>
+                                <button type="button" onclick="window.print()"
+                                    class="px-3 py-1.5 rounded-xl text-xs font-bold bg-usm-navy hover:bg-usm-navyLight text-white transition cursor-pointer">
+                                    🖨 Print List
+                                </button>
+                                <button type="button" onclick="loadData(true)"
+                                    class="px-3 py-1.5 rounded-xl text-xs font-bold border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:border-usm-gold transition cursor-pointer">
+                                    ↻ Sync
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Search & Filter Toolbar -->
+                        <div class="no-print px-5 py-3.5 bg-slate-50/80 dark:bg-slate-800/40 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
+                            <div class="relative flex-1 min-w-[220px] max-w-md">
+                                <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+                                </svg>
+                                <input type="text" id="searchInitial" oninput="renderInitialTable()" placeholder="Search student, thesis title, or examiner..."
+                                    class="w-full pl-10 pr-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs sm:text-sm text-slate-800 dark:text-slate-100 focus:outline-none focus:border-usm-gold transition">
+                            </div>
+                            <div id="initFilters" class="flex flex-wrap gap-1.5">
+                                <button type="button" onclick="setFilter('initial', 'all', this)" class="pill-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-usm-navy text-white border border-usm-navy transition cursor-pointer">All</button>
+                                <button type="button" onclick="setFilter('initial', 'Pending', this)" class="pill-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-usm-gold transition cursor-pointer">Pending</button>
+                                <button type="button" onclick="setFilter('initial', 'Urgent', this)" class="pill-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-usm-gold transition cursor-pointer">Urgent (≤14d)</button>
+                                <button type="button" onclick="setFilter('initial', 'Submitted', this)" class="pill-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-usm-gold transition cursor-pointer">Evaluated</button>
+                            </div>
+                        </div>
+
+                        <!-- Table -->
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left border-collapse text-sm">
+                                <thead>
+                                    <tr class="bg-slate-50 dark:bg-slate-800/60 text-slate-500 dark:text-slate-400 text-[11px] font-bold uppercase tracking-wider border-b border-slate-200 dark:border-slate-800">
+                                        <th class="py-3.5 px-5 w-[30%]">Student &amp; Thesis</th>
+                                        <th class="py-3.5 px-5">Timeline &amp; Urgency</th>
+                                        <th class="py-3.5 px-5">Examiners Panel</th>
+                                        <th class="py-3.5 px-5">Status</th>
+                                        <th class="py-3.5 px-5">Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="initialTableBody" class="divide-y divide-slate-100 dark:divide-slate-800">
+                                    <tr><td colspan="5" class="p-6"><div class="skeleton-bar h-4 w-3/4 mx-auto rounded-lg"></div></td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ==================== VIEW 2: ADD EXAMINER TRACK ==================== -->
+                <section id="view-add" class="view-section hidden animate-fade-in">
+                    <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden max-w-5xl">
+                        <div class="px-6 py-4 border-b border-slate-200 dark:border-slate-800">
+                            <h3 class="text-base font-extrabold text-slate-900 dark:text-white">Initialize New Examiner Tracking</h3>
+                            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Add a student thesis sent to examiners to activate automated 30-day, 14-day, and 0-day reminders.</p>
+                        </div>
+                        <form id="addInitialForm" class="p-6 grid grid-cols-1 lg:grid-cols-2 gap-6">
+                            <!-- Student & Timeline -->
+                            <div class="bg-slate-50 dark:bg-slate-800/50 p-5 rounded-xl border border-slate-200 dark:border-slate-700/70 space-y-4">
+                                <h4 class="text-xs font-extrabold uppercase tracking-wider text-usm-navy dark:text-usm-gold pb-2 border-b-2 border-usm-gold">Student &amp; Timeline</h4>
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">Student Full Name *</label>
+                                    <input type="text" id="name" required placeholder="e.g. Ahmad Syafiq bin Razak"
+                                        class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm focus:outline-none focus:border-usm-gold">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">Thesis Title *</label>
+                                    <input type="text" id="thesisTitle" required placeholder="Full academic thesis title"
+                                        class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm focus:outline-none focus:border-usm-gold">
+                                </div>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                                    <div>
+                                        <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">Sent to Examiners *</label>
+                                        <input type="date" id="subDate" required
+                                            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm focus:outline-none focus:border-usm-gold">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">Hard Deadline *</label>
+                                        <input type="date" id="deadline" required
+                                            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm focus:outline-none focus:border-usm-gold">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- External Examiner -->
+                            <div class="bg-slate-50 dark:bg-slate-800/50 p-5 rounded-xl border border-slate-200 dark:border-slate-700/70 space-y-4">
+                                <h4 class="text-xs font-extrabold uppercase tracking-wider text-usm-navy dark:text-usm-gold pb-2 border-b-2 border-usm-gold">External Examiner (Mandatory)</h4>
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">Full Name with Title *</label>
+                                    <input type="text" id="extName" required placeholder="e.g. Prof. Dr. Lim Wei Kiat"
+                                        class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm focus:outline-none focus:border-usm-gold">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">Official Email Address *</label>
+                                    <input type="email" id="extEmail" required placeholder="weikiat@um.edu.my"
+                                        class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm focus:outline-none focus:border-usm-gold">
+                                </div>
+                            </div>
+
+                            <!-- Internal Examiners -->
+                            <div class="lg:col-span-2 bg-slate-50 dark:bg-slate-800/50 p-5 rounded-xl border border-slate-200 dark:border-slate-700/70">
+                                <h4 class="text-xs font-extrabold uppercase tracking-wider text-usm-navy dark:text-usm-gold pb-2 border-b-2 border-usm-gold mb-4">Internal Examiners (Optional)</h4>
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                                    <div class="space-y-3.5">
+                                        <div>
+                                            <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">Internal Examiner 1 Name</label>
+                                            <input type="text" id="int1Name" placeholder="Optional"
+                                                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm focus:outline-none focus:border-usm-gold">
+                                        </div>
+                                        <div>
+                                            <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">Internal Examiner 1 Email</label>
+                                            <input type="email" id="int1Email" placeholder="Optional"
+                                                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm focus:outline-none focus:border-usm-gold">
+                                        </div>
+                                    </div>
+                                    <div class="space-y-3.5">
+                                        <div>
+                                            <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">Internal Examiner 2 Name</label>
+                                            <input type="text" id="int2Name" placeholder="Optional"
+                                                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm focus:outline-none focus:border-usm-gold">
+                                        </div>
+                                        <div>
+                                            <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">Internal Examiner 2 Email</label>
+                                            <input type="email" id="int2Email" placeholder="Optional"
+                                                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm focus:outline-none focus:border-usm-gold">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="lg:col-span-2">
+                                <button type="submit" id="addInitialBtn"
+                                    class="w-full py-3.5 px-6 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-md transition cursor-pointer disabled:opacity-60">
+                                    Initialize Record &amp; Start Automated Reminders
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </section>
+
+                <!-- ==================== VIEW 3: FINAL SUBMISSION DASHBOARD ==================== -->
+                <section id="view-final-dashboard" class="view-section hidden animate-fade-in space-y-5">
+                    <!-- KPI Cards -->
+                    <div class="no-print grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+                        <div class="relative overflow-hidden bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm hover:-translate-y-0.5 transition">
+                            <div class="absolute inset-y-0 left-0 w-1.5 bg-usm-navy dark:bg-usm-gold"></div>
+                            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Total Final Track</div>
+                            <div id="final-stat-total" class="text-3xl font-extrabold text-slate-900 dark:text-white mt-1.5">0</div>
+                            <div class="text-xs text-slate-400 dark:text-slate-500 mt-1">Hardbound / final copies</div>
+                        </div>
+                        <div class="relative overflow-hidden bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm hover:-translate-y-0.5 transition">
+                            <div class="absolute inset-y-0 left-0 w-1.5 bg-amber-500"></div>
+                            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Pending Submission</div>
+                            <div id="final-stat-pending" class="text-3xl font-extrabold text-amber-600 dark:text-amber-400 mt-1.5">0</div>
+                            <div class="text-xs text-slate-400 dark:text-slate-500 mt-1">Awaiting final copy</div>
+                        </div>
+                        <div class="relative overflow-hidden bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm hover:-translate-y-0.5 transition">
+                            <div class="absolute inset-y-0 left-0 w-1.5 bg-red-500"></div>
+                            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Urgent / Overdue</div>
+                            <div id="final-stat-urgent" class="text-3xl font-extrabold text-red-600 dark:text-red-400 mt-1.5">0</div>
+                            <div class="text-xs text-slate-400 dark:text-slate-500 mt-1">Due within 14 days</div>
+                        </div>
+                        <div class="relative overflow-hidden bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm hover:-translate-y-0.5 transition">
+                            <div class="absolute inset-y-0 left-0 w-1.5 bg-blue-500"></div>
+                            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Completed</div>
+                            <div id="final-stat-done" class="text-3xl font-extrabold text-blue-600 dark:text-blue-400 mt-1.5">0</div>
+                            <div class="text-xs text-slate-400 dark:text-slate-500 mt-1">Cleared for graduation</div>
+                        </div>
+                    </div>
+
+                    <!-- Animated Completion Rate Bar -->
+                    <div class="no-print bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-5 border border-slate-200 dark:border-slate-800 shadow-sm">
+                        <div class="flex items-center justify-between text-xs font-bold mb-2.5">
+                            <span class="text-slate-700 dark:text-slate-200">Final Submission Completion Rate</span>
+                            <span id="final-progress-text" class="text-blue-600 dark:text-blue-400 font-extrabold">0%</span>
+                        </div>
+                        <div class="h-2.5 w-full bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden border border-slate-200/70 dark:border-slate-700">
+                            <div id="final-progress-bar" class="h-full rounded-full bg-gradient-to-r from-blue-600 to-sky-400 transition-all duration-700 ease-out" style="width: 0%"></div>
+                        </div>
+                    </div>
+
+                    <!-- Final Tracking Table Card -->
+                    <div class="print-card bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+                        <div class="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
+                            <div class="w-full print:w-full">
+                                <div class="print-header">
+                                    <img src="math-usm.jpeg" alt="MATH @ USM Logo" style="height: 48px; width: auto; object-fit: contain;" onerror="applyLogoFallback(this)">
+                                    <div>
+                                        <div class="text-base font-extrabold text-black">Math ThesisPulse</div>
+                                        <div class="text-xs font-semibold text-slate-700">School of Mathematical Sciences, USM — Stage 2: Final Thesis Submission Tracking</div>
+                                    </div>
+                                </div>
+                                <h3 class="text-base font-extrabold text-slate-900 dark:text-white no-print">Final Submission Tracking</h3>
+                            </div>
+                            <div class="no-print flex flex-wrap items-center gap-2">
+                                <button type="button" onclick="exportCSV('final')"
+                                    class="px-3 py-1.5 rounded-xl text-xs font-bold border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:border-usm-gold transition cursor-pointer">
+                                    ⬇ Export CSV
+                                </button>
+                                <button type="button" onclick="window.print()"
+                                    class="px-3 py-1.5 rounded-xl text-xs font-bold bg-usm-navy hover:bg-usm-navyLight text-white transition cursor-pointer">
+                                    🖨 Print List
+                                </button>
+                                <button type="button" onclick="loadData(true)"
+                                    class="px-3 py-1.5 rounded-xl text-xs font-bold border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:border-usm-gold transition cursor-pointer">
+                                    ↻ Sync
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Search & Filter Toolbar -->
+                        <div class="no-print px-5 py-3.5 bg-slate-50/80 dark:bg-slate-800/40 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
+                            <div class="relative flex-1 min-w-[220px] max-w-md">
+                                <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+                                </svg>
+                                <input type="text" id="searchFinal" oninput="renderFinalTable()" placeholder="Search student, email, supervisor, or title..."
+                                    class="w-full pl-10 pr-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs sm:text-sm text-slate-800 dark:text-slate-100 focus:outline-none focus:border-usm-gold transition">
+                            </div>
+                            <div id="finalFilters" class="flex flex-wrap gap-1.5">
+                                <button type="button" onclick="setFilter('final', 'all', this)" class="pill-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-usm-navy text-white border border-usm-navy transition cursor-pointer">All</button>
+                                <button type="button" onclick="setFilter('final', 'Pending', this)" class="pill-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-usm-gold transition cursor-pointer">Pending</button>
+                                <button type="button" onclick="setFilter('final', 'Urgent', this)" class="pill-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-usm-gold transition cursor-pointer">Urgent (≤14d)</button>
+                                <button type="button" onclick="setFilter('final', 'Completed', this)" class="pill-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-usm-gold transition cursor-pointer">Completed</button>
+                            </div>
+                        </div>
+
+                        <!-- Table -->
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left border-collapse text-sm">
+                                <thead>
+                                    <tr class="bg-slate-50 dark:bg-slate-800/60 text-slate-500 dark:text-slate-400 text-[11px] font-bold uppercase tracking-wider border-b border-slate-200 dark:border-slate-800">
+                                        <th class="py-3.5 px-5 w-[42%]">Student &amp; Thesis Details</th>
+                                        <th class="py-3.5 px-5">Final Deadline</th>
+                                        <th class="py-3.5 px-5">Status</th>
+                                        <th class="py-3.5 px-5">Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="finalTableBody" class="divide-y divide-slate-100 dark:divide-slate-800">
+                                    <tr><td colspan="4" class="p-6"><div class="skeleton-bar h-4 w-3/4 mx-auto rounded-lg"></div></td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ==================== VIEW 4: ADD FINAL TRACK ==================== -->
+                <section id="view-final-add" class="view-section hidden animate-fade-in">
+                    <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden max-w-4xl">
+                        <div class="px-6 py-4 border-b border-slate-200 dark:border-slate-800">
+                            <h3 class="text-base font-extrabold text-slate-900 dark:text-white">Initialize Final Submission Tracking</h3>
+                            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Reminders are sent directly to the student with Supervisor and Admin on CC.</p>
+                        </div>
+                        <form id="addFinalForm" class="p-6 space-y-6">
+                            <div class="bg-slate-50 dark:bg-slate-800/50 p-5 rounded-xl border border-slate-200 dark:border-slate-700/70 space-y-4">
+                                <h4 class="text-xs font-extrabold uppercase tracking-wider text-usm-navy dark:text-usm-gold pb-2 border-b-2 border-usm-gold">Student, Supervisor &amp; Final Deadline</h4>
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                    <div>
+                                        <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">Student Name *</label>
+                                        <input type="text" id="finalName" required placeholder="e.g. Nurul Huda binti Ismail"
+                                            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm focus:outline-none focus:border-usm-gold">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">Student Email (Receives Reminders) *</label>
+                                        <input type="email" id="finalEmail" required placeholder="student@student.usm.my"
+                                            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm focus:outline-none focus:border-usm-gold">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">Supervisor Email (CC Reminders)</label>
+                                        <input type="email" id="finalSvEmail" placeholder="supervisor@usm.my"
+                                            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm focus:outline-none focus:border-usm-gold">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">Final Submission Deadline *</label>
+                                        <input type="date" id="finalDeadline" required
+                                            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm focus:outline-none focus:border-usm-gold">
+                                    </div>
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">Corrected Thesis Title *</label>
+                                    <input type="text" id="finalThesisTitle" required placeholder="Final approved thesis title"
+                                        class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm focus:outline-none focus:border-usm-gold">
+                                </div>
+                            </div>
+                            <button type="submit" id="addFinalBtn"
+                                class="w-full py-3.5 px-6 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm shadow-md transition cursor-pointer disabled:opacity-60">
+                                Start Final Submission Tracking
+                            </button>
+                        </form>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+
+<script>
+    // =========================================================
+    // 1. LIVE GOOGLE APPS SCRIPT BACKEND URL
+    // =========================================================
+    const GAS_URL = "https://script.google.com/macros/s/AKfycbxPeqC7WnYUy9jitw677XcXyJXCKEaIv7zZUfCd118H4helGexDc47_HyCsIjgu_wry/exec";
+
+    // =========================================================
+    // 2. GLOBAL APPLICATION STATE
+    // =========================================================
+    let appData = { initial: [], final: [] };
+    const filters = { initial: 'all', final: 'all' };
+    let pendingModalAction = null;
+
+    // =========================================================
+    // 3. DATE & SANITIZATION HELPERS
+    // =========================================================
+    function getTodayISO() {
+        const d = new Date();
+        const yyyy = d.getFullYear();
+        const mm = String(d.getMonth() + 1).padStart(2, '0');
+        const dd = String(d.getDate()).padStart(2, '0');
+        return `${yyyy}-${mm}-${dd}`;
+    }
+
+    function parseFlexibleDate(dateStr) {
+        if (!dateStr) return null;
+        const raw = String(dateStr).trim();
+        if (/^\d{4}-\d{2}-\d{2}/.test(raw)) {
+            const [y, m, d] = raw.slice(0, 10).split('-').map(Number);
+            return new Date(y, m - 1, d);
+        }
+        let parsed = new Date(raw);
+        if (!isNaN(parsed.getTime())) {
+            parsed.setHours(0, 0, 0, 0);
+            return parsed;
+        }
+        const parts = raw.split('/');
+        if (parts.length === 3) {
+            const d = new Date(Number(parts[2]), Number(parts[1]) - 1, Number(parts[0]));
+            if (!isNaN(d.getTime())) return d;
+        }
+        return null;
+    }
+
+    function formatDisplayDate(dateStr) {
+        if (!dateStr) return '-';
+        const d = parseFlexibleDate(dateStr);
+        if (!d) return String(dateStr);
+        return d.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
+    }
+
+    function getDaysLeft(dateStr) {
+        const d = parseFlexibleDate(dateStr);
+        if (!d) return null;
+        const today = new Date();
+        today.setHours(0, 0, 0, 0);
+        d.setHours(0, 0, 0, 0);
+        return Math.round((d - today) / 86400000);
+    }
+
+    function escapeHTML(str) {
+        return String(str || '')
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;');
+    }
+
+    // =========================================================
+    // 4. THEME TOGGLE (LIGHT / DARK MODE)
+    // =========================================================
+    function applyTheme(theme) {
+        const html = document.documentElement;
+        const icon = document.getElementById('themeIcon');
+        if (theme === 'dark') {
+            html.classList.add('dark');
+            html.classList.remove('light');
+            icon.innerHTML = '<circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>';
+        } else {
+            html.classList.remove('dark');
+            html.classList.add('light');
+            icon.innerHTML = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
+        }
+        try { localStorage.setItem('ppsm_theme', theme); } catch (e) {}
+    }
+
+    function toggleTheme() {
+        const isDark = document.documentElement.classList.contains('dark');
+        applyTheme(isDark ? 'light' : 'dark');
+    }
+
+    (function initTheme() {
+        let saved = 'light';
+        try { saved = localStorage.getItem('ppsm_theme') || 'light'; } catch (e) {}
+        applyTheme(saved);
+    })();
+
+    // =========================================================
+    // 5. TOASTS & CUSTOM CONFIRMATION MODAL
+    // =========================================================
+    function showToast(message) {
+        const container = document.getElementById('toast-container');
+        const toast = document.createElement('div');
+        toast.className = 'pointer-events-auto bg-usm-navy dark:bg-slate-800 text-white px-4 py-3 rounded-xl text-xs sm:text-sm font-semibold shadow-xl border-l-4 border-usm-gold flex items-center gap-2.5 animate-slide-up';
+        toast.textContent = message;
+        container.appendChild(toast);
+        setTimeout(() => {
+            toast.style.opacity = '0';
+            toast.style.transition = 'opacity 0.25s ease';
+            setTimeout(() => toast.remove(), 260);
+        }, 3400);
+    }
+
+    function openConfirmModal(title, message, onConfirm) {
+        document.getElementById('modalTitle').textContent = title;
+        document.getElementById('modalMessage').textContent = message;
+        pendingModalAction = onConfirm;
+        const modal = document.getElementById('confirmModal');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+    }
+
+    function closeModal() {
+        const modal = document.getElementById('confirmModal');
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        pendingModalAction = null;
+    }
+
+    document.getElementById('modalConfirmBtn').addEventListener('click', () => {
+        if (typeof pendingModalAction === 'function') pendingModalAction();
+        closeModal();
+    });
+
+    // =========================================================
+    // 6. AUTHENTICATION
+    // =========================================================
+    function showAppShell(username) {
+        document.getElementById('login-overlay').classList.add('hidden');
+        document.getElementById('login-overlay').classList.remove('flex');
+        document.getElementById('app-container').classList.remove('hidden');
+        document.getElementById('app-container').classList.add('flex');
+
+        document.getElementById('displayUsername').textContent = username;
+        document.getElementById('avatarLetter').textContent = username.charAt(0).toUpperCase();
+    }
+
+    function logout() {
+        try {
+            sessionStorage.removeItem('isLoggedIn');
+            sessionStorage.removeItem('username');
+        } catch (e) {}
+        appData = { initial: [], final: [] };
+        document.getElementById('app-container').classList.add('hidden');
+        document.getElementById('app-container').classList.remove('flex');
+        document.getElementById('login-overlay').classList.remove('hidden');
+        document.getElementById('login-overlay').classList.add('flex');
+        document.getElementById('loginForm').reset();
+        showToast('Signed out successfully');
+    }
+
+    // Check existing session on load
+    (function checkSession() {
+        try {
+            if (sessionStorage.getItem('isLoggedIn') === 'true') {
+                const u = sessionStorage.getItem('username') || 'Admin';
+                showAppShell(u);
+                loadData(false);
+            }
+        } catch (e) {}
+    })();
+
+    // Handle Live Admin Login Form
+    document.getElementById('loginForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const user = document.getElementById('loginUser').value.trim();
+        const pass = document.getElementById('loginPass').value;
+        const btn = document.getElementById('loginBtn');
+        const err = document.getElementById('loginError');
+
+        btn.textContent = 'Authenticating...';
+        btn.disabled = true;
+        err.classList.add('hidden');
+
+        try {
+            const res = await fetch(`${GAS_URL}?action=login&username=${encodeURIComponent(user)}&password=${encodeURIComponent(pass)}`);
+            const result = await res.json();
+            if (result.success) {
+                try {
+                    sessionStorage.setItem('isLoggedIn', 'true');
+                    sessionStorage.setItem('username', user);
+                } catch (storageErr) {}
+                appData = result.data || { initial: [], final: [] };
+                showAppShell(user);
+                switchTab('dashboard');
+                renderAll();
+                showToast(`Welcome back, ${user}`);
+            } else {
+                err.textContent = 'Incorrect User ID or Password.';
+                err.classList.remove('hidden');
+            }
+        } catch (error) {
+            err.textContent = 'Connection error. Please check your internet or Web App URL.';
+            err.classList.remove('hidden');
+        } finally {
+            btn.textContent = 'Sign In to Dashboard';
+            btn.disabled = false;
+        }
+    });
+
+    // =========================================================
+    // 7. NAVIGATION & RESPONSIVE SIDEBAR
+    // =========================================================
+    function switchTab(tabId) {
+        document.querySelectorAll('.nav-item').forEach(btn => {
+            const isTarget = btn.getAttribute('data-tab') === tabId;
+            const badge = btn.querySelector('.nav-count');
+            if (isTarget) {
+                btn.classList.add('bg-white/15', 'text-white', 'border-usm-gold');
+                btn.classList.remove('text-white/75', 'border-transparent');
+                if (badge) {
+                    badge.classList.add('bg-usm-gold', 'text-usm-navy');
+                    badge.classList.remove('bg-white/15', 'text-white');
+                }
+            } else {
+                btn.classList.remove('bg-white/15', 'text-white', 'border-usm-gold');
+                btn.classList.add('text-white/75', 'border-transparent');
+                if (badge) {
+                    badge.classList.remove('bg-usm-gold', 'text-usm-navy');
+                    badge.classList.add('bg-white/15', 'text-white');
+                }
+            }
+        });
+
+        document.querySelectorAll('.view-section').forEach(sec => sec.classList.add('hidden'));
+        const activeView = document.getElementById('view-' + tabId);
+        if (activeView) activeView.classList.remove('hidden');
+
+        const titles = {
+            'dashboard': 'Examiner Evaluation Dashboard',
+            'add': 'New Examiner Entry',
+            'final-dashboard': 'Final Submission Dashboard',
+            'final-add': 'New Final Submission Tracker'
+        };
+        document.getElementById('page-title').textContent = titles[tabId] || 'Math ThesisPulse';
+        toggleSidebar(false);
+    }
+
+    function toggleSidebar(forceOpen) {
+        const sidebar = document.getElementById('sidebar');
+        const backdrop = document.getElementById('sidebar-backdrop');
+        const shouldOpen = typeof forceOpen === 'boolean' ? forceOpen : sidebar.classList.contains('-translate-x-full');
+        if (shouldOpen) {
+            sidebar.classList.remove('-translate-x-full');
+            backdrop.classList.remove('hidden');
+        } else {
+            sidebar.classList.add('-translate-x-full');
+            backdrop.classList.add('hidden');
+        }
+    }
+
+    // =========================================================
+    // 8. DATA LOADING, FILTERING & RENDERING
+    // =========================================================
+    async function loadData(notify = false) {
+        try {
+            const res = await fetch(GAS_URL);
+            const data = await res.json();
+            appData = {
+                initial: Array.isArray(data.initial) ? data.initial : [],
+                final: Array.isArray(data.final) ? data.final : []
+            };
+            renderAll();
+            if (notify) showToast('Database synced with Google Sheets');
+        } catch (err) {
+            showToast('Failed to sync with Google Sheets');
+        }
+    }
+
+    function setFilter(type, value, btnEl) {
+        filters[type] = value;
+        const container = btnEl.parentElement;
+        container.querySelectorAll('.pill-btn').forEach(p => {
+            p.classList.remove('bg-usm-navy', 'text-white', 'border-usm-navy');
+            p.classList.add('bg-white', 'dark:bg-slate-900', 'text-slate-600', 'dark:text-slate-300', 'border-slate-200', 'dark:border-slate-700');
+        });
+        btnEl.classList.add('bg-usm-navy', 'text-white', 'border-usm-navy');
+        btnEl.classList.remove('bg-white', 'dark:bg-slate-900', 'text-slate-600', 'dark:text-slate-300', 'border-slate-200', 'dark:border-slate-700');
+
+        if (type === 'initial') renderInitialTable();
+        else renderFinalTable();
+    }
+
+    function getCountdownPill(dateStr, isDone) {
+        if (isDone) return '';
+        const days = getDaysLeft(dateStr);
+        if (days === null) return '';
+        if (days < 0) {
+            return `<span class="print-badge inline-block mt-1.5 px-2 py-0.5 rounded-md text-[10.5px] font-bold bg-red-100 dark:bg-red-500/20 text-red-700 dark:text-red-300">Overdue by ${Math.abs(days)}d</span>`;
+        }
+        if (days === 0) {
+            return `<span class="print-badge inline-block mt-1.5 px-2 py-0.5 rounded-md text-[10.5px] font-bold bg-red-100 dark:bg-red-500/20 text-red-700 dark:text-red-300">Due Today</span>`;
+        }
+        if (days <= 14) {
+            return `<span class="print-badge inline-block mt-1.5 px-2 py-0.5 rounded-md text-[10.5px] font-bold bg-amber-100 dark:bg-amber-500/20 text-amber-800 dark:text-amber-300">Due in ${days}d</span>`;
+        }
+        return `<span class="print-badge inline-block mt-1.5 px-2 py-0.5 rounded-md text-[10.5px] font-bold bg-emerald-100 dark:bg-emerald-500/20 text-emerald-800 dark:text-emerald-300">${days}d remaining</span>`;
+    }
+
+    function getStatusBadge(status) {
+        if (status === 'Submitted') {
+            return `<span class="print-badge inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-100 dark:bg-emerald-500/20 text-emerald-800 dark:text-emerald-300">Submitted</span>`;
+        }
+        if (status === 'Completed') {
+            return `<span class="print-badge inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-bold bg-blue-100 dark:bg-blue-500/20 text-blue-800 dark:text-blue-300">Completed</span>`;
+        }
+        return `<span class="print-badge inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-100 dark:bg-amber-500/20 text-amber-800 dark:text-amber-300">Pending</span>`;
+    }
+
+    function updateStats() {
+        const init = appData.initial || [];
+        const initDone = init.filter(r => r.status === 'Submitted').length;
+        const initPending = init.length - initDone;
+        const initUrgent = init.filter(r => r.status !== 'Submitted' && getDaysLeft(r.deadline) !== null && getDaysLeft(r.deadline) <= 14).length;
+        const initPct = init.length ? Math.round((initDone / init.length) * 100) : 0;
+
+        document.getElementById('badge-initial').textContent = initPending;
+        document.getElementById('init-stat-total').textContent = init.length;
+        document.getElementById('init-stat-pending').textContent = initPending;
+        document.getElementById('init-stat-urgent').textContent = initUrgent;
+        document.getElementById('init-stat-done').textContent = initDone;
+        document.getElementById('init-progress-text').textContent = `${initPct}%`;
+        document.getElementById('init-progress-bar').style.width = `${initPct}%`;
+
+        const fin = appData.final || [];
+        const finDone = fin.filter(r => r.status === 'Completed').length;
+        const finPending = fin.length - finDone;
+        const finUrgent = fin.filter(r => r.status !== 'Completed' && getDaysLeft(r.deadline) !== null && getDaysLeft(r.deadline) <= 14).length;
+        const finPct = fin.length ? Math.round((finDone / fin.length) * 100) : 0;
+
+        document.getElementById('badge-final').textContent = finPending;
+        document.getElementById('final-stat-total').textContent = fin.length;
+        document.getElementById('final-stat-pending').textContent = finPending;
+        document.getElementById('final-stat-urgent').textContent = finUrgent;
+        document.getElementById('final-stat-done').textContent = finDone;
+        document.getElementById('final-progress-text').textContent = `${finPct}%`;
+        document.getElementById('final-progress-bar').style.width = `${finPct}%`;
+    }
+
+    function renderInitialTable() {
+        const q = document.getElementById('searchInitial').value.trim().toLowerCase();
+        const f = filters.initial;
+        const tbody = document.getElementById('initialTableBody');
+
+        const rows = (appData.initial || []).filter(r => {
+            const haystack = `${r.name} ${r.thesisTitle} ${r.extName} ${r.int1Name} ${r.int2Name}`.toLowerCase();
+            if (!haystack.includes(q)) return false;
+            if (f === 'Pending') return r.status !== 'Submitted';
+            if (f === 'Submitted') return r.status === 'Submitted';
+            if (f === 'Urgent') {
+                const d = getDaysLeft(r.deadline);
+                return r.status !== 'Submitted' && d !== null && d <= 14;
+            }
+            return true;
+        });
+
+        if (!rows.length) {
+            tbody.innerHTML = `<tr><td colspan="5" class="py-10 text-center text-xs sm:text-sm text-slate-400 dark:text-slate-500">No matching examiner records found.</td></tr>`;
+            return;
+        }
+
+        tbody.innerHTML = rows.map(row => {
+            const isDone = row.status === 'Submitted';
+            const actionHTML = !isDone
+                ? `<button type="button" onclick="requestStatusUpdate(${row.row}, 'initial', 'Submitted')"
+                    class="px-3 py-1.5 rounded-lg text-xs font-bold bg-usm-navy hover:bg-usm-navyLight text-white shadow-xs transition cursor-pointer whitespace-nowrap">
+                    Mark Evaluated
+                   </button>`
+                : `<span class="text-xs font-semibold text-emerald-600 dark:text-emerald-400">✓ Done</span>`;
+
+            let exList = `<ul class="space-y-1 text-xs text-slate-700 dark:text-slate-300">
+                <li><span class="inline-block px-1.5 py-0.5 rounded bg-usm-gold/20 text-usm-navy dark:text-usm-gold font-extrabold text-[10px] mr-1.5">EXT</span>${escapeHTML(row.extName || '-')}</li>`;
+            if (row.int1Name) {
+                exList += `<li><span class="inline-block px-1.5 py-0.5 rounded bg-usm-gold/20 text-usm-navy dark:text-usm-gold font-extrabold text-[10px] mr-1.5">INT 1</span>${escapeHTML(row.int1Name)}</li>`;
+            }
+            if (row.int2Name) {
+                exList += `<li><span class="inline-block px-1.5 py-0.5 rounded bg-usm-gold/20 text-usm-navy dark:text-usm-gold font-extrabold text-[10px] mr-1.5">INT 2</span>${escapeHTML(row.int2Name)}</li>`;
+            }
+            exList += `</ul>`;
+
+            return `<tr class="hover:bg-slate-50/80 dark:hover:bg-slate-800/40 transition">
+                <td class="py-4 px-5 align-top">
+                    <div class="font-bold text-slate-900 dark:text-white text-sm">${escapeHTML(row.name)}</div>
+                    <div class="text-xs text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">${escapeHTML(row.thesisTitle || 'No title provided')}</div>
+                </td>
+                <td class="py-4 px-5 align-top whitespace-nowrap">
+                    <div class="text-xs text-slate-500 dark:text-slate-400">Sent: ${formatDisplayDate(row.subDate)}</div>
+                    <div class="text-xs font-bold text-slate-800 dark:text-slate-200 mt-0.5">Due: ${formatDisplayDate(row.deadline)}</div>
+                    ${getCountdownPill(row.deadline, isDone)}
+                </td>
+                <td class="py-4 px-5 align-top">${exList}</td>
+                <td class="py-4 px-5 align-top">${getStatusBadge(row.status)}</td>
+                <td class="py-4 px-5 align-top">${actionHTML}</td>
+            </tr>`;
+        }).join('');
+    }
+
+    function renderFinalTable() {
+        const q = document.getElementById('searchFinal').value.trim().toLowerCase();
+        const f = filters.final;
+        const tbody = document.getElementById('finalTableBody');
+
+        const rows = (appData.final || []).filter(r => {
+            const haystack = `${r.name} ${r.email} ${r.svEmail} ${r.thesisTitle}`.toLowerCase();
+            if (!haystack.includes(q)) return false;
+            if (f === 'Pending') return r.status !== 'Completed';
+            if (f === 'Completed') return r.status === 'Completed';
+            if (f === 'Urgent') {
+                const d = getDaysLeft(r.deadline);
+                return r.status !== 'Completed' && d !== null && d <= 14;
+            }
+            return true;
+        });
+
+        if (!rows.length) {
+            tbody.innerHTML = `<tr><td colspan="4" class="py-10 text-center text-xs sm:text-sm text-slate-400 dark:text-slate-500">No matching final submission records found.</td></tr>`;
+            return;
+        }
+
+        tbody.innerHTML = rows.map(row => {
+            const isDone = row.status === 'Completed';
+            const actionHTML = !isDone
+                ? `<button type="button" onclick="requestStatusUpdate(${row.row}, 'final', 'Completed')"
+                    class="px-3 py-1.5 rounded-lg text-xs font-bold bg-blue-600 hover:bg-blue-700 text-white shadow-xs transition cursor-pointer whitespace-nowrap">
+                    Mark Completed
+                   </button>`
+                : `<span class="text-xs font-semibold text-blue-600 dark:text-blue-400">✓ Done</span>`;
+
+            return `<tr class="hover:bg-slate-50/80 dark:hover:bg-slate-800/40 transition">
+                <td class="py-4 px-5 align-top">
+                    <div class="font-bold text-slate-900 dark:text-white text-sm">${escapeHTML(row.name)}</div>
+                    <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                        ${escapeHTML(row.email || '')} ${row.svEmail ? `• <span class="font-semibold text-slate-700 dark:text-slate-300">CC:</span> ${escapeHTML(row.svEmail)}` : ''}
+                    </div>
+                    <div class="text-xs text-slate-500 dark:text-slate-400 mt-1.5 italic leading-relaxed">${escapeHTML(row.thesisTitle || 'No title provided')}</div>
+                </td>
+                <td class="py-4 px-5 align-top whitespace-nowrap">
+                    <div class="text-xs font-bold text-slate-800 dark:text-slate-200">Due: ${formatDisplayDate(row.deadline)}</div>
+                    ${getCountdownPill(row.deadline, isDone)}
+                </td>
+                <td class="py-4 px-5 align-top">${getStatusBadge(row.status)}</td>
+                <td class="py-4 px-5 align-top">${actionHTML}</td>
+            </tr>`;
+        }).join('');
+    }
+
+    function renderAll() {
+        updateStats();
+        renderInitialTable();
+        renderFinalTable();
+    }
+
+    // =========================================================
+    // 9. OPTIMISTIC STATUS UPDATES
+    // =========================================================
+    function requestStatusUpdate(rowNum, type, newStatus) {
+        const list = appData[type] || [];
+        const target = list.find(item => item.row === rowNum);
+        const studentLabel = target ? target.name : 'this student';
+
+        openConfirmModal(
+            `Mark as ${newStatus}?`,
+            `Finalize "${studentLabel}" as ${newStatus}? Automated email reminders for this student will stop immediately.`,
+            async () => {
+                if (target) target.status = newStatus;
+                renderAll();
+                showToast(`Marked as ${newStatus} — syncing to Google Sheets`);
+
+                try {
+                    await fetch(GAS_URL, {
+                        method: 'POST',
+                        mode: 'no-cors',
+                        body: JSON.stringify({ action: 'update', type: type, row: rowNum, status: newStatus })
+                    });
+                } catch (err) {
+                    showToast('Network warning: Please click Sync to verify save.');
+                }
+            }
+        );
+    }
+
+    // =========================================================
+    // 10. ADD FORMS (STAGE 1 & STAGE 2)
+    // =========================================================
+    document.getElementById('addInitialForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const btn = document.getElementById('addInitialBtn');
+        const payload = {
+            type: 'initial',
+            action: 'add',
+            name: document.getElementById('name').value.trim(),
+            thesisTitle: document.getElementById('thesisTitle').value.trim(),
+            subDate: document.getElementById('subDate').value,
+            deadline: document.getElementById('deadline').value,
+            extName: document.getElementById('extName').value.trim(),
+            extEmail: document.getElementById('extEmail').value.trim(),
+            int1Name: document.getElementById('int1Name').value.trim(),
+            int1Email: document.getElementById('int1Email').value.trim(),
+            int2Name: document.getElementById('int2Name').value.trim(),
+            int2Email: document.getElementById('int2Email').value.trim()
+        };
+
+        btn.textContent = 'Saving to Google Sheets...';
+        btn.disabled = true;
+        try {
+            await fetch(GAS_URL, {
+                method: 'POST',
+                mode: 'no-cors',
+                body: JSON.stringify(payload)
+            });
+            e.target.reset();
+            showToast('New examiner tracking record added');
+            setTimeout(() => {
+                btn.textContent = 'Initialize Record & Start Automated Reminders';
+                btn.disabled = false;
+                switchTab('dashboard');
+                loadData(false);
+            }, 1500);
+        } catch (err) {
+            showToast('Error saving record. Please try again.');
+            btn.textContent = 'Initialize Record & Start Automated Reminders';
+            btn.disabled = false;
+        }
+    });
+
+    document.getElementById('addFinalForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const btn = document.getElementById('addFinalBtn');
+        const payload = {
+            type: 'final',
+            action: 'add',
+            name: document.getElementById('finalName').value.trim(),
+            email: document.getElementById('finalEmail').value.trim(),
+            svEmail: document.getElementById('finalSvEmail').value.trim(),
+            thesisTitle: document.getElementById('finalThesisTitle').value.trim(),
+            deadline: document.getElementById('finalDeadline').value
+        };
+
+        btn.textContent = 'Saving to Google Sheets...';
+        btn.disabled = true;
+        try {
+            await fetch(GAS_URL, {
+                method: 'POST',
+                mode: 'no-cors',
+                body: JSON.stringify(payload)
+            });
+            e.target.reset();
+            showToast('New final submission tracker added');
+            setTimeout(() => {
+                btn.textContent = 'Start Final Submission Tracking';
+                btn.disabled = false;
+                switchTab('final-dashboard');
+                loadData(false);
+            }, 1500);
+        } catch (err) {
+            showToast('Error saving record. Please try again.');
+            btn.textContent = 'Start Final Submission Tracking';
+            btn.disabled = false;
+        }
+    });
+
+    // =========================================================
+    // 11. CSV EXPORT
+    // =========================================================
+    function exportCSV(type) {
+        try {
+            const list = appData[type] || [];
+            if (!list.length) {
+                showToast('No records available to export');
+                return;
+            }
+            const headers = type === 'initial'
+                ? ['Student', 'Thesis Title', 'Sent Date', 'Deadline', 'External Examiner', 'Internal 1', 'Internal 2', 'Status']
+                : ['Student', 'Student Email', 'Supervisor CC', 'Thesis Title', 'Final Deadline', 'Status'];
+
+            const rows = list.map(r => type === 'initial'
+                ? [r.name, r.thesisTitle, r.subDate, r.deadline, r.extName, r.int1Name, r.int2Name, r.status]
+                : [r.name, r.email, r.svEmail, r.thesisTitle, r.deadline, r.status]
+            );
+
+            const csv = [headers, ...rows]
+                .map(row => row.map(v => `"${String(v || '').replace(/"/g, '""')}"`).join(','))
+                .join('\n');
+
+            const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = `Math_ThesisPulse_${type}_tracking_${getTodayISO()}.csv`;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+            showToast(`Exported ${type} report to CSV`);
+        } catch (err) {
+            showToast('Unable to export CSV in this environment');
+        }
+    }
+</script>
+</body>
+</html>
