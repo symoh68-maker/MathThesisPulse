@@ -1,0 +1,2570 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Math ThesisPulse</title>
+    <!-- Plus Jakarta Sans & JetBrains Mono Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome 6 Latest Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        // Inline SVG fallback styled in USM Math purple (#4B1D73) and orange (#F26522)
+        function applyLogoFallback(img) {
+            if (!img || img.dataset.fallbackApplied) return;
+            img.dataset.fallbackApplied = "true";
+            const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 155">
+                <rect width="360" height="155" rx="10" fill="#ffffff"/>
+                <text x="195" y="42" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-weight="900" font-size="36" fill="#4B1D73">MA<tspan fill="#F26522">T</tspan>H</text>
+                <rect x="14" y="52" width="118" height="70" fill="#4B1D73"/>
+                <g stroke="#ffffff" stroke-width="4.5">
+                    <line x1="92" y1="52" x2="66" y2="122"/>
+                    <line x1="104" y1="52" x2="78" y2="122"/>
+                    <line x1="116" y1="52" x2="90" y2="122"/>
+                    <line x1="128" y1="52" x2="102" y2="122"/>
+                </g>
+                <text x="132" y="112" text-anchor="middle" font-family="Arial, sans-serif" font-weight="900" font-size="84" fill="#F26522" stroke="#4B1D73" stroke-width="2">@</text>
+                <line x1="184" y1="52" x2="184" y2="122" stroke="#F26522" stroke-width="3"/>
+                <text x="262" y="116" text-anchor="middle" font-family="Impact, Arial Black, sans-serif" font-weight="900" font-size="78" letter-spacing="2" fill="#4B1D73">USM</text>
+                <line x1="342" y1="52" x2="342" y2="122" stroke="#F26522" stroke-width="3"/>
+                <text x="210" y="144" text-anchor="middle" font-family="Consolas, monospace" font-weight="700" font-size="20" fill="#4B1D73">https://<tspan fill="#F26522">math</tspan>.usm.my</text>
+            </svg>`;
+            img.src = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+        }
+
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'monospace'],
+                    },
+                    colors: {
+                        usm: {
+                            navy: '#0b2545',
+                            navyMid: '#133c6e',
+                            navyLight: '#19457a',
+                            navyDark: '#061224',
+                            purple: '#4B1D73',
+                            purpleLight: '#6b2ca3',
+                            orange: '#F26522',
+                            gold: '#d4af37',
+                            goldLight: '#e5c558',
+                        }
+                    }
+                }
+            }
+        };
+    </script>
+    <style>
+        /* Theme Design Tokens */
+        :root {
+            --bg-app: #f3f5f9;
+            --dot-color: rgba(75, 29, 115, 0.06);
+            --surface-card: #ffffff;
+            --text-primary: #0f172a;
+            --text-secondary: #64748b;
+            --border-subtle: #e2e8f0;
+        }
+        html.dark {
+            --bg-app: #070d19;
+            --dot-color: rgba(212, 175, 55, 0.06);
+            --surface-card: #0f172a;
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --border-subtle: #1e293b;
+        }
+
+        body {
+            background-color: var(--bg-app);
+            color: var(--text-primary);
+        }
+
+        /* Subtle Mathematical Grid Backdrop */
+        .math-grid-bg {
+            background-color: var(--bg-app);
+            background-image: radial-gradient(var(--dot-color) 1.25px, transparent 1.25px);
+            background-size: 22px 22px;
+        }
+
+        /* Glassmorphism & Creative Motion */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(18px) scale(0.98); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        @keyframes shimmer {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+        @keyframes pulseRing {
+            0% { transform: scale(0.95); opacity: 0.75; }
+            70% { transform: scale(1.45); opacity: 0; }
+            100% { transform: scale(1.45); opacity: 0; }
+        }
+        .animate-fade-in { animation: fadeIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+        .animate-slide-up { animation: slideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+        .skeleton-bar {
+            background: linear-gradient(90deg, rgba(148,163,184,0.16) 25%, rgba(148,163,184,0.34) 50%, rgba(148,163,184,0.16) 75%);
+            background-size: 200% 100%;
+            animation: shimmer 1.25s infinite;
+        }
+        .live-dot::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 9999px;
+            background: #10b981;
+            animation: pulseRing 2s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+        }
+
+        /* Circular SVG Progress Ring Transitions */
+        .ring-progress {
+            transition: stroke-dashoffset 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+            transform: rotate(-90deg);
+            transform-origin: 50% 50%;
+        }
+
+        /* Custom Scrollbars */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.35); border-radius: 9999px; }
+        ::-webkit-scrollbar-thumb:hover { background: rgba(148, 163, 184, 0.65); }
+
+        /* Institutional Logo Styles */
+        .login-logo {
+            max-height: 76px;
+            width: auto;
+            margin: 0 auto 14px;
+            display: block;
+            border-radius: 8px;
+            object-fit: contain;
+        }
+        .sidebar-logo-wrap {
+            background: #ffffff;
+            padding: 8px 12px;
+            border-radius: 12px;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 10px;
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.22);
+        }
+        .print-header { display: none; }
+
+        /* Ink-Saving Print Styles */
+        @media print {
+            .no-print { display: none !important; }
+            .print-header {
+                display: flex !important;
+                align-items: center;
+                justify-content: space-between;
+                gap: 14px;
+                margin-bottom: 12px;
+                padding-bottom: 10px;
+                border-bottom: 2px solid #0b2545;
+            }
+            body, main, #app-container, #scrollable-content {
+                height: auto !important;
+                overflow: visible !important;
+                background: #ffffff !important;
+                color: #000000 !important;
+                display: block !important;
+                padding: 0 !important;
+                margin: 0 !important;
+            }
+            .print-card {
+                box-shadow: none !important;
+                border: none !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                background: #ffffff !important;
+            }
+            table { width: 100% !important; border-collapse: collapse !important; }
+            th, td {
+                border: 1px solid #cbd5e1 !important;
+                color: #000000 !important;
+                background: #ffffff !important;
+                padding: 8px 10px !important;
+            }
+            th:last-child, td:last-child { display: none !important; }
+            .print-badge {
+                border: 1px solid #334155 !important;
+                background: #ffffff !important;
+                color: #000000 !important;
+            }
+        }
+    </style>
+</head>
+<body class="font-sans antialiased h-screen overflow-hidden flex transition-colors duration-300">
+
+    <!-- ================= ADMIN LOGIN OVERLAY ================= -->
+    <div id="login-overlay" class="fixed inset-0 z-50 flex items-center justify-center p-5 bg-[radial-gradient(circle_at_top_right,#4B1D73,#0b2545_55%,#050f1d_100%)] overflow-y-auto">
+        <!-- Decorative Ambient Glows -->
+        <div class="pointer-events-none fixed top-[-10%] right-[-5%] w-96 h-96 rounded-full bg-usm-orange/20 blur-3xl"></div>
+        <div class="pointer-events-none fixed bottom-[-10%] left-[-5%] w-96 h-96 rounded-full bg-usm-gold/15 blur-3xl"></div>
+
+        <div class="relative w-full max-w-md bg-white/95 dark:bg-slate-900/95 backdrop-blur-xl rounded-3xl p-8 sm:p-10 shadow-2xl border-t-4 border-[#d4af37] animate-slide-up text-center my-auto">
+            <img src="math-usm.jpeg" alt="MATH@USM" class="login-logo" onerror="applyLogoFallback(this)">
+            <h2 class="text-2xl font-extrabold text-usm-navy dark:text-white tracking-tight">Math ThesisPulse</h2>
+            <p class="text-xs sm:text-sm font-bold text-usm-gold mt-1.5 mb-7 tracking-wide">
+                School of Mathematical Sciences, USM
+            </p>
+
+            <!-- Admin Login Form -->
+            <form id="loginForm" class="space-y-4 text-left">
+                <div>
+                    <label for="loginUser" class="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1.5">
+                        <i class="fa-solid fa-user-shield mr-1.5 text-usm-purple dark:text-usm-gold"></i>Admin User ID
+                    </label>
+                    <input type="text" id="loginUser" required autocomplete="username" placeholder="Enter User ID"
+                        class="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-usm-gold/60 focus:border-usm-gold transition">
+                </div>
+                <div>
+                    <label for="loginPass" class="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1.5">
+                        <i class="fa-solid fa-key mr-1.5 text-usm-purple dark:text-usm-gold"></i>Password
+                    </label>
+                    <input type="password" id="loginPass" required autocomplete="current-password" placeholder="••••••••"
+                        class="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-usm-gold/60 focus:border-usm-gold transition">
+                </div>
+
+                <button type="submit" id="loginBtn"
+                    class="w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-usm-purple via-usm-navy to-usm-navyLight hover:brightness-110 text-white font-bold text-sm shadow-lg shadow-usm-navy/30 transition transform active:scale-[0.99] cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-right-to-bracket"></i>
+                    <span>Sign In to Dashboard</span>
+                </button>
+
+                <div id="loginError" class="hidden text-center text-xs font-semibold text-red-600 dark:text-red-400 bg-red-50 dark:bg-red-500/10 border border-red-200 dark:border-red-500/30 rounded-xl px-3.5 py-2.5">
+                    <i class="fa-solid fa-circle-exclamation mr-1"></i>Incorrect User ID or Password.
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ================= CUSTOM CONFIRMATION MODAL ================= -->
+    <div id="confirmModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/65 backdrop-blur-sm no-print">
+        <div class="w-full max-w-md bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-2xl animate-slide-up">
+            <div class="flex items-start gap-3.5">
+                <div id="modalIconWrap" class="w-11 h-11 rounded-2xl bg-usm-purple/10 dark:bg-usm-gold/15 text-usm-purple dark:text-usm-gold flex items-center justify-center shrink-0 text-lg">
+                    <i id="modalIcon" class="fa-solid fa-circle-check"></i>
+                </div>
+                <div>
+                    <h3 id="modalTitle" class="text-base font-extrabold text-slate-900 dark:text-white">Confirm Completion</h3>
+                    <p id="modalMessage" class="text-sm text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">
+                        Finalize this step? Automated email reminders for this student will stop immediately.
+                    </p>
+                </div>
+            </div>
+            <div class="flex justify-end gap-2.5 mt-6">
+                <button type="button" onclick="closeModal()"
+                    class="px-4 py-2.5 rounded-xl text-xs font-bold border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-700 transition cursor-pointer">
+                    Cancel
+                </button>
+                <button type="button" id="modalConfirmBtn"
+                    class="px-4 py-2.5 rounded-xl text-xs font-bold bg-gradient-to-r from-usm-purple to-usm-navy hover:brightness-110 text-white shadow-sm transition cursor-pointer flex items-center gap-1.5">
+                    <i class="fa-solid fa-check"></i>
+                    <span>Yes, Confirm</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= TOAST NOTIFICATIONS ================= -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2.5 pointer-events-none no-print"></div>
+
+    <!-- ================= MOBILE SIDEBAR BACKDROP ================= -->
+    <div id="sidebar-backdrop" onclick="toggleSidebar(false)" class="fixed inset-0 z-30 bg-slate-950/60 backdrop-blur-xs hidden lg:hidden no-print"></div>
+
+    <!-- ================= MAIN APPLICATION SHELL ================= -->
+    <div id="app-container" class="hidden w-full h-full">
+
+        <!-- COLLAPSIBLE EXECUTIVE SIDEBAR -->
+        <aside id="sidebar" class="no-print fixed lg:static inset-y-0 left-0 z-40 w-[276px] bg-gradient-to-b from-[#1e1036] via-usm-navy to-usm-navyDark text-white flex flex-col shrink-0 transform -translate-x-full lg:translate-x-0 transition-transform duration-300 shadow-2xl lg:shadow-none border-r border-white/10">
+            <!-- Brand Header -->
+            <div class="px-5 py-5 border-b border-white/10 flex flex-col items-center text-center">
+                <div class="sidebar-logo-wrap">
+                    <img src="math-usm.jpeg" alt="MATH@USM" style="max-width: 175px; width: 100%; height: auto; display: block; object-fit: contain;" onerror="applyLogoFallback(this)">
+                </div>
+                <h2 class="text-[15px] font-extrabold tracking-wide text-white leading-snug">Math ThesisPulse</h2>
+                <p class="text-[11px] font-semibold text-usm-gold mt-1 leading-snug">School of Mathematical Sciences, USM</p>
+            </div>
+
+            <!-- Navigation Menu -->
+            <nav class="p-3.5 flex-1 overflow-y-auto space-y-1">
+                <!-- Executive Overview -->
+                <div class="px-3 pt-1 pb-1.5 text-[10px] font-bold uppercase tracking-widest text-white/45 flex items-center gap-1.5">
+                    <i class="fa-solid fa-sparkles text-usm-gold text-[9px]"></i> Command Center
+                </div>
+                <button type="button" data-tab="overview" onclick="switchTab('overview')"
+                    class="nav-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-semibold transition cursor-pointer bg-white/15 text-white border-l-4 border-usm-gold shadow-sm">
+                    <span class="flex items-center gap-3">
+                        <i class="fa-solid fa-chart-pie w-4 text-center text-usm-gold"></i>
+                        <span>Pulse Overview</span>
+                    </span>
+                    <span id="badge-urgent-total" class="nav-count px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-usm-orange text-white">0</span>
+                </button>
+
+                <!-- Stage 1 -->
+                <div class="px-3 pt-4 pb-1.5 text-[10px] font-bold uppercase tracking-widest text-white/45 flex items-center gap-1.5">
+                    <i class="fa-solid fa-user-tie text-white/40 text-[9px]"></i> Stage 1: Examiner Panel
+                </div>
+                <button type="button" data-tab="dashboard" onclick="switchTab('dashboard')"
+                    class="nav-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-semibold transition cursor-pointer text-white/75 hover:bg-white/10 hover:text-white border-l-4 border-transparent">
+                    <span class="flex items-center gap-3">
+                        <i class="fa-solid fa-table-columns w-4 text-center"></i>
+                        <span>Examiner Dashboard</span>
+                    </span>
+                    <span id="badge-initial" class="nav-count px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-white/15 text-white">0</span>
+                </button>
+
+                <button type="button" data-tab="add" onclick="switchTab('add')"
+                    class="nav-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-semibold transition cursor-pointer text-white/75 hover:bg-white/10 hover:text-white border-l-4 border-transparent">
+                    <span class="flex items-center gap-3">
+                        <i class="fa-solid fa-file-circle-plus w-4 text-center"></i>
+                        <span>Add Examiner Track</span>
+                    </span>
+                </button>
+
+                <!-- Stage 2 -->
+                <div class="px-3 pt-4 pb-1.5 text-[10px] font-bold uppercase tracking-widest text-white/45 flex items-center gap-1.5">
+                    <i class="fa-solid fa-graduation-cap text-white/40 text-[9px]"></i> Stage 2: Final Thesis
+                </div>
+                <button type="button" data-tab="final-dashboard" onclick="switchTab('final-dashboard')"
+                    class="nav-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-semibold transition cursor-pointer text-white/75 hover:bg-white/10 hover:text-white border-l-4 border-transparent">
+                    <span class="flex items-center gap-3">
+                        <i class="fa-solid fa-book-bookmark w-4 text-center"></i>
+                        <span>Final Dashboard</span>
+                    </span>
+                    <span id="badge-final" class="nav-count px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-white/15 text-white">0</span>
+                </button>
+
+                <button type="button" data-tab="final-add" onclick="switchTab('final-add')"
+                    class="nav-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-semibold transition cursor-pointer text-white/75 hover:bg-white/10 hover:text-white border-l-4 border-transparent">
+                    <span class="flex items-center gap-3">
+                        <i class="fa-solid fa-award w-4 text-center"></i>
+                        <span>Add Final Track</span>
+                    </span>
+                </button>
+
+                <!-- Directories -->
+                <div class="px-3 pt-4 pb-1.5 text-[10px] font-bold uppercase tracking-widest text-white/45 flex items-center gap-1.5">
+                    <i class="fa-solid fa-address-book text-white/40 text-[9px]"></i> Synced Directories
+                </div>
+                <button type="button" data-tab="dir-external" onclick="switchTab('dir-external')"
+                    class="nav-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-semibold transition cursor-pointer text-white/75 hover:bg-white/10 hover:text-white border-l-4 border-transparent">
+                    <span class="flex items-center gap-3">
+                        <i class="fa-solid fa-globe w-4 text-center"></i>
+                        <span>External Examiners</span>
+                    </span>
+                    <span id="badge-dir-ext" class="nav-count px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-white/15 text-white">0</span>
+                </button>
+
+                <button type="button" data-tab="dir-staff" onclick="switchTab('dir-staff')"
+                    class="nav-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-semibold transition cursor-pointer text-white/75 hover:bg-white/10 hover:text-white border-l-4 border-transparent">
+                    <span class="flex items-center gap-3">
+                        <i class="fa-solid fa-users-gear w-4 text-center"></i>
+                        <span>Staff PPSM</span>
+                    </span>
+                    <span id="badge-dir-staff" class="nav-count px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-white/15 text-white">0</span>
+                </button>
+            </nav>
+
+            <!-- Sidebar Footer -->
+            <div class="px-5 py-4 border-t border-white/10 flex items-center justify-between text-xs text-white/60 bg-black/15">
+                <div class="flex items-center gap-2">
+                    <span class="relative inline-block w-2 h-2 rounded-full bg-emerald-400 live-dot"></span>
+                    <span class="font-semibold">Pulse v6.0</span>
+                </div>
+                <button type="button" onclick="logout()"
+                    class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-red-500 text-white font-semibold text-xs transition cursor-pointer flex items-center gap-1.5">
+                    <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                    <span>Log Out</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- MAIN WORKSPACE -->
+        <main class="flex-1 flex flex-col h-full min-w-0 overflow-hidden">
+
+            <!-- GLASS TOP BAR WITH QUICK WORKSPACE TABS -->
+            <header class="no-print min-h-[70px] bg-white/85 dark:bg-slate-900/85 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 px-4 sm:px-7 py-2.5 flex items-center justify-between shrink-0 transition-colors gap-3">
+                <div class="flex items-center gap-3 min-w-0">
+                    <button type="button" onclick="toggleSidebar(true)" aria-label="Open menu"
+                        class="lg:hidden w-10 h-10 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center cursor-pointer">
+                        <i class="fa-solid fa-bars text-lg"></i>
+                    </button>
+                    <div class="min-w-0">
+                        <h1 id="page-title" class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white truncate flex items-center gap-2">
+                            Pulse Overview
+                        </h1>
+                        <p id="page-subtitle" class="hidden sm:block text-[11.5px] font-medium text-slate-500 dark:text-slate-400 truncate">
+                            Real-time postgraduate thesis intelligence &amp; reminder monitoring
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Quick Jump Pill Tabs (Desktop) -->
+                <div class="hidden xl:flex items-center gap-1 bg-slate-100 dark:bg-slate-800/80 p-1 rounded-xl border border-slate-200/80 dark:border-slate-700/80">
+                    <button type="button" data-quicktab="overview" onclick="switchTab('overview')" class="quick-tab px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer bg-white dark:bg-slate-900 text-usm-purple dark:text-usm-gold shadow-xs">
+                        <i class="fa-solid fa-chart-pie mr-1.5"></i>Overview
+                    </button>
+                    <button type="button" data-quicktab="dashboard" onclick="switchTab('dashboard')" class="quick-tab px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white">
+                        <i class="fa-solid fa-user-tie mr-1.5"></i>Examiners
+                    </button>
+                    <button type="button" data-quicktab="final-dashboard" onclick="switchTab('final-dashboard')" class="quick-tab px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white">
+                        <i class="fa-solid fa-graduation-cap mr-1.5"></i>Final Thesis
+                    </button>
+                    <button type="button" data-quicktab="dir-staff" onclick="switchTab('dir-staff')" class="quick-tab px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white">
+                        <i class="fa-solid fa-address-book mr-1.5"></i>Directories
+                    </button>
+                </div>
+
+                <div class="flex items-center gap-2 sm:gap-2.5 shrink-0">
+                    <!-- Quick Sync Button -->
+                    <button type="button" onclick="loadData(true)" title="Sync with Google Sheets" id="topSyncBtn"
+                        class="w-9 h-9 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:border-usm-gold hover:text-usm-purple dark:hover:text-usm-gold flex items-center justify-center transition cursor-pointer">
+                        <i id="topSyncIcon" class="fa-solid fa-arrows-rotate text-sm"></i>
+                    </button>
+
+                    <!-- Dark / Light Mode Toggle -->
+                    <button type="button" onclick="toggleTheme()" title="Toggle Dark/Light Mode" id="themeBtn"
+                        class="w-9 h-9 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-usm-gold hover:border-usm-gold flex items-center justify-center transition cursor-pointer">
+                        <i id="themeIcon" class="fa-solid fa-moon text-sm"></i>
+                    </button>
+
+                    <!-- Admin User Pill -->
+                    <div class="flex items-center gap-2 pl-1.5 pr-3 py-1 rounded-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+                        <div id="avatarLetter" class="w-7 h-7 rounded-full bg-gradient-to-br from-usm-purple to-usm-navy text-white flex items-center justify-center text-xs font-extrabold border border-usm-gold/60">
+                            A
+                        </div>
+                        <span id="displayUsername" class="hidden md:inline text-xs font-bold text-slate-700 dark:text-slate-200">Admin</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- SCROLLABLE CONTENT AREA -->
+            <div id="scrollable-content" class="flex-1 overflow-y-auto math-grid-bg p-4 sm:p-7 space-y-6">
+
+                <!-- ==================== VIEW 0: PULSE OVERVIEW COMMAND CENTER ==================== -->
+                <section id="view-overview" class="view-section animate-fade-in space-y-6">
+
+                    <!-- Creative Gradient Hero Banner -->
+                    <div class="relative overflow-hidden rounded-3xl bg-gradient-to-r from-[#261147] via-usm-navy to-[#123d73] p-6 sm:p-8 text-white shadow-xl border border-white/10">
+                        <div class="pointer-events-none absolute -top-16 -right-12 w-72 h-72 rounded-full bg-usm-orange/25 blur-3xl"></div>
+                        <div class="pointer-events-none absolute -bottom-20 left-1/3 w-72 h-72 rounded-full bg-usm-gold/15 blur-3xl"></div>
+
+                        <div class="relative flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+                            <div class="space-y-2 max-w-2xl">
+                                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-[11px] font-bold tracking-wide text-usm-goldLight backdrop-blur-sm">
+                                    <span class="relative inline-block w-2 h-2 rounded-full bg-emerald-400 live-dot"></span>
+                                    <span id="overviewLiveDate">Live Sync Active • Automated 30d / 14d / 0d Mail Engine</span>
+                                </div>
+                                <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight leading-tight">
+                                    <span id="overviewGreeting">Welcome back</span>, <span id="overviewUser" class="text-usm-goldLight">Admin</span>
+                                </h2>
+                                <p class="text-xs sm:text-sm text-white/75 leading-relaxed">
+                                    Monitor examiner panels, final hardbound thesis milestones, and synced USM directories from one intelligent workspace.
+                                </p>
+                            </div>
+
+                            <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+                                <button type="button" onclick="switchTab('add')"
+                                    class="px-4 py-2.5 rounded-xl bg-usm-orange hover:brightness-110 text-white font-bold text-xs sm:text-sm shadow-lg shadow-usm-orange/25 transition cursor-pointer flex items-center gap-2">
+                                    <i class="fa-solid fa-plus"></i>
+                                    <span>New Examiner Track</span>
+                                </button>
+                                <button type="button" onclick="switchTab('final-add')"
+                                    class="px-4 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 text-white font-bold text-xs sm:text-sm border border-white/20 backdrop-blur-sm transition cursor-pointer flex items-center gap-2">
+                                    <i class="fa-solid fa-graduation-cap"></i>
+                                    <span>New Final Track</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Combined Executive KPI Strip -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+                        <div class="group bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200/90 dark:border-slate-800 shadow-sm hover:shadow-md hover:-translate-y-0.5 transition">
+                            <div class="flex items-center justify-between">
+                                <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Active Pipeline</span>
+                                <span class="w-10 h-10 rounded-xl bg-usm-purple/10 dark:bg-usm-purple/25 text-usm-purple dark:text-purple-300 flex items-center justify-center text-base group-hover:scale-105 transition">
+                                    <i class="fa-solid fa-layer-group"></i>
+                                </span>
+                            </div>
+                            <div id="ov-total-all" class="text-3xl font-extrabold text-slate-900 dark:text-white mt-2">0</div>
+                            <div class="text-xs text-slate-500 dark:text-slate-400 mt-1">Combined Stage 1 &amp; Stage 2</div>
+                        </div>
+
+                        <div class="group bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200/90 dark:border-slate-800 shadow-sm hover:shadow-md hover:-translate-y-0.5 transition">
+                            <div class="flex items-center justify-between">
+                                <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">In Progress</span>
+                                <span class="w-10 h-10 rounded-xl bg-amber-500/15 text-amber-600 dark:text-amber-400 flex items-center justify-center text-base group-hover:scale-105 transition">
+                                    <i class="fa-solid fa-hourglass-half"></i>
+                                </span>
+                            </div>
+                            <div id="ov-pending-all" class="text-3xl font-extrabold text-amber-600 dark:text-amber-400 mt-2">0</div>
+                            <div class="text-xs text-slate-500 dark:text-slate-400 mt-1">Awaiting review or hardbound</div>
+                        </div>
+
+                        <div class="group bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200/90 dark:border-slate-800 shadow-sm hover:shadow-md hover:-translate-y-0.5 transition">
+                            <div class="flex items-center justify-between">
+                                <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Urgent Radar (≤14d)</span>
+                                <span class="w-10 h-10 rounded-xl bg-red-500/15 text-red-600 dark:text-red-400 flex items-center justify-center text-base group-hover:scale-105 transition">
+                                    <i class="fa-solid fa-triangle-exclamation"></i>
+                                </span>
+                            </div>
+                            <div id="ov-urgent-all" class="text-3xl font-extrabold text-red-600 dark:text-red-400 mt-2">0</div>
+                            <div class="text-xs text-slate-500 dark:text-slate-400 mt-1">Due soon or overdue across stages</div>
+                        </div>
+
+                        <div class="group bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200/90 dark:border-slate-800 shadow-sm hover:shadow-md hover:-translate-y-0.5 transition">
+                            <div class="flex items-center justify-between">
+                                <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Cleared / Evaluated</span>
+                                <span class="w-10 h-10 rounded-xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center text-base group-hover:scale-105 transition">
+                                    <i class="fa-solid fa-circle-check"></i>
+                                </span>
+                            </div>
+                            <div id="ov-done-all" class="text-3xl font-extrabold text-emerald-600 dark:text-emerald-400 mt-2">0</div>
+                            <div class="text-xs text-slate-500 dark:text-slate-400 mt-1">Automated reminders stopped</div>
+                        </div>
+                    </div>
+
+                    <!-- Creative Visual Analytics Grid: Dual SVG Rings + Urgent Deadline Radar -->
+                    <div class="grid grid-cols-1 xl:grid-cols-12 gap-6">
+
+                        <!-- Left 5 Cols: Dual Stage SVG Progress Rings + Directory Readiness -->
+                        <div class="xl:col-span-5 space-y-5">
+                            <div class="bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm">
+                                <div class="flex items-center justify-between mb-5">
+                                    <div>
+                                        <h3 class="text-sm font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
+                                            <i class="fa-solid fa-bullseye text-usm-purple dark:text-usm-gold"></i>
+                                            Stage Completion Pulse
+                                        </h3>
+                                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Live visual completion across both academic stages</p>
+                                    </div>
+                                </div>
+
+                                <div class="grid grid-cols-2 gap-4">
+                                    <!-- Stage 1 Circular Ring -->
+                                    <div onclick="switchTab('dashboard')" class="cursor-pointer group rounded-2xl p-4 bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/70 hover:border-emerald-400 transition flex flex-col items-center text-center">
+                                        <div class="relative w-28 h-28 flex items-center justify-center">
+                                            <svg class="w-28 h-28" viewBox="0 0 120 120">
+                                                <circle cx="60" cy="60" r="48" fill="none" stroke="currentColor" stroke-width="10" class="text-slate-200 dark:text-slate-700"></circle>
+                                                <circle id="ring-stage1" cx="60" cy="60" r="48" fill="none" stroke="#10b981" stroke-width="10" stroke-linecap="round" stroke-dasharray="301.59" stroke-dashoffset="301.59" class="ring-progress"></circle>
+                                            </svg>
+                                            <div class="absolute inset-0 flex flex-col items-center justify-center">
+                                                <span id="ring-stage1-pct" class="text-xl font-extrabold text-slate-900 dark:text-white">0%</span>
+                                                <span class="text-[10px] font-bold uppercase text-emerald-600 dark:text-emerald-400">Stage 1</span>
+                                            </div>
+                                        </div>
+                                        <div class="mt-2.5 text-xs font-extrabold text-slate-800 dark:text-slate-100">Examiners</div>
+                                        <div id="ring-stage1-sub" class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">0 / 0 evaluated</div>
+                                    </div>
+
+                                    <!-- Stage 2 Circular Ring -->
+                                    <div onclick="switchTab('final-dashboard')" class="cursor-pointer group rounded-2xl p-4 bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/70 hover:border-blue-400 transition flex flex-col items-center text-center">
+                                        <div class="relative w-28 h-28 flex items-center justify-center">
+                                            <svg class="w-28 h-28" viewBox="0 0 120 120">
+                                                <circle cx="60" cy="60" r="48" fill="none" stroke="currentColor" stroke-width="10" class="text-slate-200 dark:text-slate-700"></circle>
+                                                <circle id="ring-stage2" cx="60" cy="60" r="48" fill="none" stroke="#3b82f6" stroke-width="10" stroke-linecap="round" stroke-dasharray="301.59" stroke-dashoffset="301.59" class="ring-progress"></circle>
+                                            </svg>
+                                            <div class="absolute inset-0 flex flex-col items-center justify-center">
+                                                <span id="ring-stage2-pct" class="text-xl font-extrabold text-slate-900 dark:text-white">0%</span>
+                                                <span class="text-[10px] font-bold uppercase text-blue-600 dark:text-blue-400">Stage 2</span>
+                                            </div>
+                                        </div>
+                                        <div class="mt-2.5 text-xs font-extrabold text-slate-800 dark:text-slate-100">Final Thesis</div>
+                                        <div id="ring-stage2-sub" class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">0 / 0 cleared</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Synced Directories & Reminder Schedule Mini-Card -->
+                            <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+                                <h3 class="text-sm font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
+                                    <i class="fa-solid fa-address-card text-usm-orange"></i>
+                                    Synced Directories &amp; Auto-Alerts
+                                </h3>
+                                <div class="grid grid-cols-2 gap-3">
+                                    <button type="button" onclick="switchTab('dir-external')" class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 hover:border-usm-gold text-left transition cursor-pointer">
+                                        <div class="flex items-center justify-between">
+                                            <i class="fa-solid fa-globe text-usm-purple dark:text-usm-gold"></i>
+                                            <span id="ov-dir-ext" class="font-mono text-base font-extrabold text-slate-900 dark:text-white">0</span>
+                                        </div>
+                                        <div class="text-xs font-bold text-slate-700 dark:text-slate-200 mt-2">External Examiners</div>
+                                        <div class="text-[10.5px] text-slate-400">Auto-sync directory</div>
+                                    </button>
+                                    <button type="button" onclick="switchTab('dir-staff')" class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 hover:border-usm-gold text-left transition cursor-pointer">
+                                        <div class="flex items-center justify-between">
+                                            <i class="fa-solid fa-users-gear text-usm-orange"></i>
+                                            <span id="ov-dir-staff" class="font-mono text-base font-extrabold text-slate-900 dark:text-white">0</span>
+                                        </div>
+                                        <div class="text-xs font-bold text-slate-700 dark:text-slate-200 mt-2">Staff PPSM</div>
+                                        <div class="text-[10.5px] text-slate-400">Internal &amp; SV emails</div>
+                                    </button>
+                                </div>
+                                <div class="flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl bg-usm-purple/5 dark:bg-usm-purple/20 border border-usm-purple/15 dark:border-usm-purple/40 text-xs">
+                                    <span class="font-bold text-usm-purple dark:text-purple-200 flex items-center gap-2">
+                                        <i class="fa-solid fa-bell"></i> Email Trigger Cadence
+                                    </span>
+                                    <span class="font-mono font-bold text-usm-orange">30d • 14d • 0d</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right 7 Cols: Deadline Urgency Radar -->
+                        <div class="xl:col-span-7 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col overflow-hidden">
+                            <div class="px-6 py-4 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
+                                <div>
+                                    <h3 class="text-sm font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
+                                        <i class="fa-solid fa-radar text-red-500 fa-solid fa-tower-broadcast"></i>
+                                        Priority Deadline Radar
+                                    </h3>
+                                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Soonest pending deadlines across Stage 1 &amp; Stage 2 requiring attention</p>
+                                </div>
+                                <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+                                    Auto-sorted by urgency
+                                </span>
+                            </div>
+                            <div id="overviewRadarList" class="divide-y divide-slate-100 dark:divide-slate-800 flex-1 overflow-y-auto max-h-[430px]">
+                                <div class="p-8 text-center">
+                                    <div class="skeleton-bar h-3.5 w-2/3 mx-auto rounded-full"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ==================== VIEW 1: EXAMINER DASHBOARD ==================== -->
+                <section id="view-dashboard" class="view-section hidden animate-fade-in space-y-5">
+                    <!-- KPI Cards -->
+                    <div class="no-print grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+                        <div class="relative overflow-hidden bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm hover:-translate-y-0.5 transition">
+                            <div class="absolute inset-y-0 left-0 w-1.5 bg-usm-purple dark:bg-usm-gold"></div>
+                            <div class="flex items-center justify-between">
+                                <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Total Tracked</div>
+                                <i class="fa-solid fa-folder-open text-usm-purple/60 dark:text-usm-gold/70"></i>
+                            </div>
+                            <div id="init-stat-total" class="text-3xl font-extrabold text-slate-900 dark:text-white mt-1.5">0</div>
+                            <div class="text-xs text-slate-400 dark:text-slate-500 mt-1">Examiner evaluations</div>
+                        </div>
+                        <div class="relative overflow-hidden bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm hover:-translate-y-0.5 transition">
+                            <div class="absolute inset-y-0 left-0 w-1.5 bg-amber-500"></div>
+                            <div class="flex items-center justify-between">
+                                <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Pending Review</div>
+                                <i class="fa-solid fa-clock text-amber-500/70"></i>
+                            </div>
+                            <div id="init-stat-pending" class="text-3xl font-extrabold text-amber-600 dark:text-amber-400 mt-1.5">0</div>
+                            <div class="text-xs text-slate-400 dark:text-slate-500 mt-1">Awaiting examiner report</div>
+                        </div>
+                        <div class="relative overflow-hidden bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm hover:-translate-y-0.5 transition">
+                            <div class="absolute inset-y-0 left-0 w-1.5 bg-red-500"></div>
+                            <div class="flex items-center justify-between">
+                                <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Urgent / Overdue</div>
+                                <i class="fa-solid fa-fire text-red-500/70"></i>
+                            </div>
+                            <div id="init-stat-urgent" class="text-3xl font-extrabold text-red-600 dark:text-red-400 mt-1.5">0</div>
+                            <div class="text-xs text-slate-400 dark:text-slate-500 mt-1">Due within 14 days</div>
+                        </div>
+                        <div class="relative overflow-hidden bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm hover:-translate-y-0.5 transition">
+                            <div class="absolute inset-y-0 left-0 w-1.5 bg-emerald-500"></div>
+                            <div class="flex items-center justify-between">
+                                <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Evaluated</div>
+                                <i class="fa-solid fa-circle-check text-emerald-500/70"></i>
+                            </div>
+                            <div id="init-stat-done" class="text-3xl font-extrabold text-emerald-600 dark:text-emerald-400 mt-1.5">0</div>
+                            <div class="text-xs text-slate-400 dark:text-slate-500 mt-1">Completed reviews</div>
+                        </div>
+                    </div>
+
+                    <!-- Animated Completion Rate Bar -->
+                    <div class="no-print bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-5 border border-slate-200 dark:border-slate-800 shadow-sm">
+                        <div class="flex items-center justify-between text-xs font-bold mb-2.5">
+                            <span class="text-slate-700 dark:text-slate-200 flex items-center gap-2">
+                                <i class="fa-solid fa-chart-line text-emerald-500"></i>
+                                Examiner Evaluation Completion Rate
+                            </span>
+                            <span id="init-progress-text" class="font-mono text-emerald-600 dark:text-emerald-400 font-extrabold">0%</span>
+                        </div>
+                        <div class="h-2.5 w-full bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden border border-slate-200/70 dark:border-slate-700">
+                            <div id="init-progress-bar" class="h-full rounded-full bg-gradient-to-r from-emerald-500 to-teal-400 transition-all duration-700 ease-out" style="width: 0%"></div>
+                        </div>
+                    </div>
+
+                    <!-- Live Tracking Card (Table + Creative Card View) -->
+                    <div class="print-card bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+                        <div class="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
+                            <div class="w-full sm:w-auto print:w-full">
+                                <div class="print-header">
+                                    <div style="display: flex; align-items: center; gap: 14px;">
+                                        <img src="math-usm.jpeg" alt="MATH@USM" style="height: 48px; width: auto; object-fit: contain;" onerror="applyLogoFallback(this)">
+                                        <div>
+                                            <div class="text-base font-extrabold text-black">Math ThesisPulse</div>
+                                            <div class="text-xs font-semibold text-slate-700">School of Mathematical Sciences, USM — Stage 1: Examiner Evaluation Tracking</div>
+                                        </div>
+                                    </div>
+                                    <div class="text-xs font-semibold text-slate-600 print-date-label"></div>
+                                </div>
+                                <h3 class="text-base font-extrabold text-slate-900 dark:text-white no-print flex items-center gap-2">
+                                    <i class="fa-solid fa-user-tie text-usm-purple dark:text-usm-gold"></i>
+                                    Live Examiner Tracking
+                                </h3>
+                            </div>
+                            <div class="no-print flex flex-wrap items-center gap-2">
+                                <!-- View Mode Switcher -->
+                                <div class="inline-flex bg-slate-100 dark:bg-slate-800 p-1 rounded-xl border border-slate-200 dark:border-slate-700">
+                                    <button type="button" onclick="setViewMode('initial', 'table', this)" class="view-mode-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-white dark:bg-slate-900 text-usm-navy dark:text-usm-gold shadow-xs transition cursor-pointer">
+                                        <i class="fa-solid fa-table-list mr-1"></i>Table
+                                    </button>
+                                    <button type="button" onclick="setViewMode('initial', 'cards', this)" class="view-mode-btn px-2.5 py-1 rounded-lg text-xs font-bold text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition cursor-pointer">
+                                        <i class="fa-solid fa-grip mr-1"></i>Cards
+                                    </button>
+                                </div>
+                                <button type="button" onclick="exportCSV('initial')"
+                                    class="px-3 py-1.5 rounded-xl text-xs font-bold border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:border-usm-gold transition cursor-pointer flex items-center gap-1.5">
+                                    <i class="fa-solid fa-file-csv text-emerald-600"></i> Export CSV
+                                </button>
+                                <button type="button" onclick="handlePrint()"
+                                    class="px-3 py-1.5 rounded-xl text-xs font-bold bg-usm-navy hover:bg-usm-navyLight text-white transition cursor-pointer flex items-center gap-1.5">
+                                    <i class="fa-solid fa-print"></i> Print
+                                </button>
+                                <button type="button" onclick="loadData(true)"
+                                    class="px-3 py-1.5 rounded-xl text-xs font-bold border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:border-usm-gold transition cursor-pointer flex items-center gap-1.5">
+                                    <i class="fa-solid fa-rotate"></i> Sync
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Search, Sort & Filter Toolbar -->
+                        <div class="no-print px-5 py-3.5 bg-slate-50/80 dark:bg-slate-800/40 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
+                            <div class="flex flex-wrap items-center gap-2.5 flex-1 min-w-[240px]">
+                                <div class="relative flex-1 min-w-[200px] max-w-md">
+                                    <i class="fa-solid fa-magnifying-glass text-slate-400 text-xs absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                                    <input type="text" id="searchInitial" oninput="renderInitialTable()" placeholder="Search student, thesis title, or examiner..."
+                                        class="w-full pl-9 pr-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs sm:text-sm text-slate-800 dark:text-slate-100 focus:outline-none focus:border-usm-gold transition">
+                                </div>
+                                <select id="sortInitial" onchange="renderInitialTable()"
+                                    class="px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-bold text-slate-700 dark:text-slate-200 focus:outline-none focus:border-usm-gold cursor-pointer">
+                                    <option value="default">Sort: Latest Added</option>
+                                    <option value="urgent">Sort: Soonest Due</option>
+                                    <option value="az">Sort: Student A–Z</option>
+                                </select>
+                            </div>
+                            <div id="initFilters" class="flex flex-wrap gap-1.5">
+                                <button type="button" onclick="setFilter('initial', 'all', this)" class="pill-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-usm-navy text-white border border-usm-navy transition cursor-pointer">All</button>
+                                <button type="button" onclick="setFilter('initial', 'Pending', this)" class="pill-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-usm-gold transition cursor-pointer">Pending</button>
+                                <button type="button" onclick="setFilter('initial', 'Urgent', this)" class="pill-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-usm-gold transition cursor-pointer">Urgent (≤14d)</button>
+                                <button type="button" onclick="setFilter('initial', 'Submitted', this)" class="pill-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-usm-gold transition cursor-pointer">Evaluated</button>
+                            </div>
+                        </div>
+
+                        <!-- Table Container -->
+                        <div id="initialTableWrap" class="overflow-x-auto">
+                            <table class="w-full text-left border-collapse text-sm">
+                                <thead>
+                                    <tr class="bg-slate-50 dark:bg-slate-800/60 text-slate-500 dark:text-slate-400 text-[11px] font-bold uppercase tracking-wider border-b border-slate-200 dark:border-slate-800">
+                                        <th class="py-3.5 px-5 w-[32%]">Student &amp; Thesis</th>
+                                        <th class="py-3.5 px-5">Timeline &amp; Urgency</th>
+                                        <th class="py-3.5 px-5">Examiners Panel</th>
+                                        <th class="py-3.5 px-5">Status</th>
+                                        <th class="py-3.5 px-5">Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="initialTableBody" class="divide-y divide-slate-100 dark:divide-slate-800">
+                                    <tr>
+                                        <td colspan="5" class="py-8 px-5">
+                                            <div class="skeleton-bar h-3.5 w-3/4 mx-auto rounded-full"></div>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <!-- Creative Card Grid Container -->
+                        <div id="initialCardsWrap" class="hidden p-5 grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 bg-slate-50/50 dark:bg-slate-950/30"></div>
+                    </div>
+                </section>
+
+                <!-- ==================== VIEW 2: ADD EXAMINER TRACK ==================== -->
+                <section id="view-add" class="view-section hidden animate-fade-in">
+                    <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden max-w-5xl">
+                        <div class="px-6 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center text-lg">
+                                <i class="fa-solid fa-file-circle-plus"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-base font-extrabold text-slate-900 dark:text-white">Initialize New Examiner Tracking</h3>
+                                <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Type an examiner name to auto-sync their email from the directory, or enter a new email manually.</p>
+                            </div>
+                        </div>
+                        <form id="addInitialForm" class="p-6 grid grid-cols-1 lg:grid-cols-2 gap-6">
+                            <!-- Student & Timeline -->
+                            <div class="bg-slate-50 dark:bg-slate-800/50 p-5 rounded-2xl border border-slate-200 dark:border-slate-700/70 space-y-4">
+                                <h4 class="text-xs font-extrabold uppercase tracking-wider text-usm-navy dark:text-usm-gold pb-2 border-b-2 border-usm-gold flex items-center gap-2">
+                                    <i class="fa-solid fa-user-graduate"></i> Student &amp; Timeline
+                                </h4>
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">Student Full Name *</label>
+                                    <input type="text" id="name" required placeholder="e.g. Ahmad Syafiq bin Razak"
+                                        class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm focus:outline-none focus:border-usm-gold">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">Thesis Title *</label>
+                                    <input type="text" id="thesisTitle" required placeholder="Full academic thesis title"
+                                        class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm focus:outline-none focus:border-usm-gold">
+                                </div>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                                    <div>
+                                        <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">Sent to Examiners *</label>
+                                        <input type="date" id="subDate" required
+                                            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm focus:outline-none focus:border-usm-gold">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">Hard Deadline *</label>
+                                        <input type="date" id="deadline" required
+                                            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm focus:outline-none focus:border-usm-gold">
+                                    </div>
+                                </div>
+                                <!-- Quick Deadline Presets -->
+                                <div class="flex flex-wrap items-center gap-1.5 pt-1">
+                                    <span class="text-[11px] font-bold text-slate-400 mr-1"><i class="fa-solid fa-wand-magic-sparkles mr-1 text-usm-gold"></i>Quick Deadline:</span>
+                                    <button type="button" onclick="applyQuickDeadline('subDate', 'deadline', 60)" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-usm-gold transition cursor-pointer">+60 Days</button>
+                                    <button type="button" onclick="applyQuickDeadline('subDate', 'deadline', 90)" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-usm-gold transition cursor-pointer">+90 Days</button>
+                                </div>
+                            </div>
+
+                            <!-- External Examiners -->
+                            <div class="bg-slate-50 dark:bg-slate-800/50 p-5 rounded-2xl border border-slate-200 dark:border-slate-700/70 space-y-4">
+                                <div class="flex items-center justify-between gap-2 pb-2 border-b-2 border-usm-gold">
+                                    <h4 class="text-xs font-extrabold uppercase tracking-wider text-usm-navy dark:text-usm-gold flex items-center gap-2">
+                                        <i class="fa-solid fa-globe"></i> External Examiners
+                                    </h4>
+                                    <button type="button" id="toggleExt2Btn" onclick="toggleSecondExternal()"
+                                        class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-usm-purple/10 dark:bg-usm-gold/20 text-usm-purple dark:text-usm-gold hover:bg-usm-purple hover:text-white dark:hover:bg-usm-gold dark:hover:text-usm-navy transition cursor-pointer">
+                                        + Add 2nd External Examiner
+                                    </button>
+                                </div>
+
+                                <!-- External Examiner 1 (Mandatory) -->
+                                <div class="space-y-3">
+                                    <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">External Examiner 1 (Mandatory)</div>
+                                    <div>
+                                        <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">Full Name with Title *</label>
+                                        <input type="text" id="ext1Name" list="extExaminerList" required placeholder="Type or select from External Examiners..."
+                                            oninput="syncDirectoryEmail('external', 'ext1Name', 'ext1Email', 'ext1SyncBadge')"
+                                            onchange="syncDirectoryEmail('external', 'ext1Name', 'ext1Email', 'ext1SyncBadge')"
+                                            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm focus:outline-none focus:border-usm-gold">
+                                    </div>
+                                    <div>
+                                        <div class="flex items-center justify-between gap-2 mb-1.5">
+                                            <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300">Official Email Address *</label>
+                                            <span id="ext1SyncBadge" class="hidden text-[10.5px] font-bold text-emerald-700 dark:text-emerald-300 bg-emerald-100 dark:bg-emerald-500/20 px-2 py-0.5 rounded-full"><i class="fa-solid fa-check mr-1"></i>Synced</span>
+                                        </div>
+                                        <input type="email" id="ext1Email" required placeholder="weikiat@um.edu.my"
+                                            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm focus:outline-none focus:border-usm-gold">
+                                    </div>
+                                </div>
+
+                                <!-- External Examiner 2 (Hidden by default) -->
+                                <div id="ext2Container" class="hidden pt-4 mt-4 border-t border-slate-200 dark:border-slate-700 space-y-3 animate-fade-in">
+                                    <div class="text-[11px] font-bold uppercase tracking-wider text-usm-orange">External Examiner 2</div>
+                                    <div>
+                                        <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">External 2 Full Name *</label>
+                                        <input type="text" id="ext2Name" list="extExaminerList" placeholder="Type or select from External Examiners..."
+                                            oninput="syncDirectoryEmail('external', 'ext2Name', 'ext2Email', 'ext2SyncBadge')"
+                                            onchange="syncDirectoryEmail('external', 'ext2Name', 'ext2Email', 'ext2SyncBadge')"
+                                            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm focus:outline-none focus:border-usm-gold">
+                                    </div>
+                                    <div>
+                                        <div class="flex items-center justify-between gap-2 mb-1.5">
+                                            <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300">External 2 Email Address *</label>
+                                            <span id="ext2SyncBadge" class="hidden text-[10.5px] font-bold text-emerald-700 dark:text-emerald-300 bg-emerald-100 dark:bg-emerald-500/20 px-2 py-0.5 rounded-full"><i class="fa-solid fa-check mr-1"></i>Synced</span>
+                                        </div>
+                                        <input type="email" id="ext2Email" placeholder="sarah@ukm.edu.my"
+                                            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm focus:outline-none focus:border-usm-gold">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Internal Examiners (Staff PPSM) -->
+                            <div class="lg:col-span-2 bg-slate-50 dark:bg-slate-800/50 p-5 rounded-2xl border border-slate-200 dark:border-slate-700/70 space-y-4">
+                                <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b-2 border-usm-gold">
+                                    <h4 class="text-xs font-extrabold uppercase tracking-wider text-usm-navy dark:text-usm-gold flex items-center gap-2">
+                                        <i class="fa-solid fa-users-gear"></i> Internal Examiners (Staff PPSM)
+                                    </h4>
+                                    <button type="button" id="toggleInt2Btn" onclick="toggleSecondInternal()"
+                                        class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-usm-purple/10 dark:bg-usm-gold/20 text-usm-purple dark:text-usm-gold hover:bg-usm-purple hover:text-white dark:hover:bg-usm-gold dark:hover:text-usm-navy transition cursor-pointer">
+                                        + Add 2nd Internal Examiner
+                                    </button>
+                                </div>
+
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                    <!-- Internal Examiner 1 -->
+                                    <div class="space-y-3.5">
+                                        <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Internal Examiner 1 (Optional)</div>
+                                        <div>
+                                            <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">Internal Examiner 1 Name</label>
+                                            <input type="text" id="int1Name" list="staffPpsmList" placeholder="Type or select Staff PPSM name..."
+                                                oninput="syncDirectoryEmail('staff', 'int1Name', 'int1Email', 'int1SyncBadge')"
+                                                onchange="syncDirectoryEmail('staff', 'int1Name', 'int1Email', 'int1SyncBadge')"
+                                                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm focus:outline-none focus:border-usm-gold">
+                                        </div>
+                                        <div>
+                                            <div class="flex items-center justify-between gap-2 mb-1.5">
+                                                <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300">Internal Examiner 1 Email</label>
+                                                <span id="int1SyncBadge" class="hidden text-[10.5px] font-bold text-emerald-700 dark:text-emerald-300 bg-emerald-100 dark:bg-emerald-500/20 px-2 py-0.5 rounded-full"><i class="fa-solid fa-check mr-1"></i>Synced</span>
+                                            </div>
+                                            <input type="email" id="int1Email" placeholder="Auto-filled or type manually"
+                                                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm focus:outline-none focus:border-usm-gold">
+                                        </div>
+                                    </div>
+
+                                    <!-- Internal Examiner 2 (Hidden by default) -->
+                                    <div id="int2Container" class="hidden space-y-3.5 animate-fade-in">
+                                        <div class="text-[11px] font-bold uppercase tracking-wider text-usm-orange">Internal Examiner 2 (Optional)</div>
+                                        <div>
+                                            <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">Internal Examiner 2 Name</label>
+                                            <input type="text" id="int2Name" list="staffPpsmList" placeholder="Type or select Staff PPSM name..."
+                                                oninput="syncDirectoryEmail('staff', 'int2Name', 'int2Email', 'int2SyncBadge')"
+                                                onchange="syncDirectoryEmail('staff', 'int2Name', 'int2Email', 'int2SyncBadge')"
+                                                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm focus:outline-none focus:border-usm-gold">
+                                        </div>
+                                        <div>
+                                            <div class="flex items-center justify-between gap-2 mb-1.5">
+                                                <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300">Internal Examiner 2 Email</label>
+                                                <span id="int2SyncBadge" class="hidden text-[10.5px] font-bold text-emerald-700 dark:text-emerald-300 bg-emerald-100 dark:bg-emerald-500/20 px-2 py-0.5 rounded-full"><i class="fa-solid fa-check mr-1"></i>Synced</span>
+                                            </div>
+                                            <input type="email" id="int2Email" placeholder="Auto-filled or type manually"
+                                                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm focus:outline-none focus:border-usm-gold">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="lg:col-span-2">
+                                <button type="submit" id="addInitialBtn"
+                                    class="w-full py-3.5 px-6 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:brightness-110 text-white font-bold text-sm shadow-lg shadow-emerald-600/20 transition cursor-pointer disabled:opacity-60 flex items-center justify-center gap-2">
+                                    <i class="fa-solid fa-paper-plane"></i>
+                                    <span>Initialize Record &amp; Start Automated Reminders</span>
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </section>
+
+                <!-- ==================== VIEW 3: FINAL SUBMISSION DASHBOARD ==================== -->
+                <section id="view-final-dashboard" class="view-section hidden animate-fade-in space-y-5">
+                    <!-- KPI Cards -->
+                    <div class="no-print grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+                        <div class="relative overflow-hidden bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm hover:-translate-y-0.5 transition">
+                            <div class="absolute inset-y-0 left-0 w-1.5 bg-usm-purple dark:bg-usm-gold"></div>
+                            <div class="flex items-center justify-between">
+                                <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Total Final Track</div>
+                                <i class="fa-solid fa-book-bookmark text-usm-purple/60 dark:text-usm-gold/70"></i>
+                            </div>
+                            <div id="final-stat-total" class="text-3xl font-extrabold text-slate-900 dark:text-white mt-1.5">0</div>
+                            <div class="text-xs text-slate-400 dark:text-slate-500 mt-1">Hardbound / final copies</div>
+                        </div>
+                        <div class="relative overflow-hidden bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm hover:-translate-y-0.5 transition">
+                            <div class="absolute inset-y-0 left-0 w-1.5 bg-amber-500"></div>
+                            <div class="flex items-center justify-between">
+                                <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Pending Submission</div>
+                                <i class="fa-solid fa-clock text-amber-500/70"></i>
+                            </div>
+                            <div id="final-stat-pending" class="text-3xl font-extrabold text-amber-600 dark:text-amber-400 mt-1.5">0</div>
+                            <div class="text-xs text-slate-400 dark:text-slate-500 mt-1">Awaiting final copy</div>
+                        </div>
+                        <div class="relative overflow-hidden bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm hover:-translate-y-0.5 transition">
+                            <div class="absolute inset-y-0 left-0 w-1.5 bg-red-500"></div>
+                            <div class="flex items-center justify-between">
+                                <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Urgent / Overdue</div>
+                                <i class="fa-solid fa-fire text-red-500/70"></i>
+                            </div>
+                            <div id="final-stat-urgent" class="text-3xl font-extrabold text-red-600 dark:text-red-400 mt-1.5">0</div>
+                            <div class="text-xs text-slate-400 dark:text-slate-500 mt-1">Due within 14 days</div>
+                        </div>
+                        <div class="relative overflow-hidden bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm hover:-translate-y-0.5 transition">
+                            <div class="absolute inset-y-0 left-0 w-1.5 bg-blue-500"></div>
+                            <div class="flex items-center justify-between">
+                                <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Completed</div>
+                                <i class="fa-solid fa-graduation-cap text-blue-500/70"></i>
+                            </div>
+                            <div id="final-stat-done" class="text-3xl font-extrabold text-blue-600 dark:text-blue-400 mt-1.5">0</div>
+                            <div class="text-xs text-slate-400 dark:text-slate-500 mt-1">Cleared for graduation</div>
+                        </div>
+                    </div>
+
+                    <!-- Animated Completion Rate Bar -->
+                    <div class="no-print bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-5 border border-slate-200 dark:border-slate-800 shadow-sm">
+                        <div class="flex items-center justify-between text-xs font-bold mb-2.5">
+                            <span class="text-slate-700 dark:text-slate-200 flex items-center gap-2">
+                                <i class="fa-solid fa-award text-blue-500"></i>
+                                Final Submission Completion Rate
+                            </span>
+                            <span id="final-progress-text" class="font-mono text-blue-600 dark:text-blue-400 font-extrabold">0%</span>
+                        </div>
+                        <div class="h-2.5 w-full bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden border border-slate-200/70 dark:border-slate-700">
+                            <div id="final-progress-bar" class="h-full rounded-full bg-gradient-to-r from-blue-600 to-sky-400 transition-all duration-700 ease-out" style="width: 0%"></div>
+                        </div>
+                    </div>
+
+                    <!-- Final Tracking Card (Table + Creative Card View) -->
+                    <div class="print-card bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+                        <div class="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
+                            <div class="w-full sm:w-auto print:w-full">
+                                <div class="print-header">
+                                    <div style="display: flex; align-items: center; gap: 14px;">
+                                        <img src="math-usm.jpeg" alt="MATH@USM" style="height: 48px; width: auto; object-fit: contain;" onerror="applyLogoFallback(this)">
+                                        <div>
+                                            <div class="text-base font-extrabold text-black">Math ThesisPulse</div>
+                                            <div class="text-xs font-semibold text-slate-700">School of Mathematical Sciences, USM — Stage 2: Final Thesis Submission Tracking</div>
+                                        </div>
+                                    </div>
+                                    <div class="text-xs font-semibold text-slate-600 print-date-label"></div>
+                                </div>
+                                <h3 class="text-base font-extrabold text-slate-900 dark:text-white no-print flex items-center gap-2">
+                                    <i class="fa-solid fa-graduation-cap text-blue-600 dark:text-sky-400"></i>
+                                    Final Submission Tracking
+                                </h3>
+                            </div>
+                            <div class="no-print flex flex-wrap items-center gap-2">
+                                <!-- View Mode Switcher -->
+                                <div class="inline-flex bg-slate-100 dark:bg-slate-800 p-1 rounded-xl border border-slate-200 dark:border-slate-700">
+                                    <button type="button" onclick="setViewMode('final', 'table', this)" class="view-mode-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-white dark:bg-slate-900 text-usm-navy dark:text-usm-gold shadow-xs transition cursor-pointer">
+                                        <i class="fa-solid fa-table-list mr-1"></i>Table
+                                    </button>
+                                    <button type="button" onclick="setViewMode('final', 'cards', this)" class="view-mode-btn px-2.5 py-1 rounded-lg text-xs font-bold text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition cursor-pointer">
+                                        <i class="fa-solid fa-grip mr-1"></i>Cards
+                                    </button>
+                                </div>
+                                <button type="button" onclick="exportCSV('final')"
+                                    class="px-3 py-1.5 rounded-xl text-xs font-bold border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:border-usm-gold transition cursor-pointer flex items-center gap-1.5">
+                                    <i class="fa-solid fa-file-csv text-emerald-600"></i> Export CSV
+                                </button>
+                                <button type="button" onclick="handlePrint()"
+                                    class="px-3 py-1.5 rounded-xl text-xs font-bold bg-usm-navy hover:bg-usm-navyLight text-white transition cursor-pointer flex items-center gap-1.5">
+                                    <i class="fa-solid fa-print"></i> Print
+                                </button>
+                                <button type="button" onclick="loadData(true)"
+                                    class="px-3 py-1.5 rounded-xl text-xs font-bold border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:border-usm-gold transition cursor-pointer flex items-center gap-1.5">
+                                    <i class="fa-solid fa-rotate"></i> Sync
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Search, Sort & Filter Toolbar -->
+                        <div class="no-print px-5 py-3.5 bg-slate-50/80 dark:bg-slate-800/40 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
+                            <div class="flex flex-wrap items-center gap-2.5 flex-1 min-w-[240px]">
+                                <div class="relative flex-1 min-w-[200px] max-w-md">
+                                    <i class="fa-solid fa-magnifying-glass text-slate-400 text-xs absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                                    <input type="text" id="searchFinal" oninput="renderFinalTable()" placeholder="Search student, email, supervisor, or title..."
+                                        class="w-full pl-9 pr-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs sm:text-sm text-slate-800 dark:text-slate-100 focus:outline-none focus:border-usm-gold transition">
+                                </div>
+                                <select id="sortFinal" onchange="renderFinalTable()"
+                                    class="px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-bold text-slate-700 dark:text-slate-200 focus:outline-none focus:border-usm-gold cursor-pointer">
+                                    <option value="default">Sort: Latest Added</option>
+                                    <option value="urgent">Sort: Soonest Due</option>
+                                    <option value="az">Sort: Student A–Z</option>
+                                </select>
+                            </div>
+                            <div id="finalFilters" class="flex flex-wrap gap-1.5">
+                                <button type="button" onclick="setFilter('final', 'all', this)" class="pill-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-usm-navy text-white border border-usm-navy transition cursor-pointer">All</button>
+                                <button type="button" onclick="setFilter('final', 'Pending', this)" class="pill-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-usm-gold transition cursor-pointer">Pending</button>
+                                <button type="button" onclick="setFilter('final', 'Urgent', this)" class="pill-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-usm-gold transition cursor-pointer">Urgent (≤14d)</button>
+                                <button type="button" onclick="setFilter('final', 'Completed', this)" class="pill-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-usm-gold transition cursor-pointer">Completed</button>
+                            </div>
+                        </div>
+
+                        <!-- Table Container -->
+                        <div id="finalTableWrap" class="overflow-x-auto">
+                            <table class="w-full text-left border-collapse text-sm">
+                                <thead>
+                                    <tr class="bg-slate-50 dark:bg-slate-800/60 text-slate-500 dark:text-slate-400 text-[11px] font-bold uppercase tracking-wider border-b border-slate-200 dark:border-slate-800">
+                                        <th class="py-3.5 px-5 w-[40%]">Student &amp; Thesis Details</th>
+                                        <th class="py-3.5 px-5">Final Deadline</th>
+                                        <th class="py-3.5 px-5">Status</th>
+                                        <th class="py-3.5 px-5">Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="finalTableBody" class="divide-y divide-slate-100 dark:divide-slate-800">
+                                    <tr>
+                                        <td colspan="4" class="py-8 px-5">
+                                            <div class="skeleton-bar h-3.5 w-3/4 mx-auto rounded-full"></div>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <!-- Creative Card Grid Container -->
+                        <div id="finalCardsWrap" class="hidden p-5 grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 bg-slate-50/50 dark:bg-slate-950/30"></div>
+                    </div>
+                </section>
+
+                <!-- ==================== VIEW 4: ADD FINAL TRACK ==================== -->
+                <section id="view-final-add" class="view-section hidden animate-fade-in">
+                    <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden max-w-4xl">
+                        <div class="px-6 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-blue-500/15 text-blue-600 dark:text-sky-400 flex items-center justify-center text-lg">
+                                <i class="fa-solid fa-award"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-base font-extrabold text-slate-900 dark:text-white">Initialize Final Submission Tracking</h3>
+                                <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Reminders are sent directly to the student with Supervisor and Admin on CC.</p>
+                            </div>
+                        </div>
+                        <form id="addFinalForm" class="p-6 space-y-6">
+                            <div class="bg-slate-50 dark:bg-slate-800/50 p-5 rounded-2xl border border-slate-200 dark:border-slate-700/70 space-y-4">
+                                <h4 class="text-xs font-extrabold uppercase tracking-wider text-usm-navy dark:text-usm-gold pb-2 border-b-2 border-usm-gold flex items-center gap-2">
+                                    <i class="fa-solid fa-graduation-cap"></i> Student, Supervisor &amp; Final Deadline
+                                </h4>
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                    <div>
+                                        <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">Student Name *</label>
+                                        <input type="text" id="finalName" required placeholder="e.g. Nurul Huda binti Ismail"
+                                            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm focus:outline-none focus:border-usm-gold">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">Student Email (Receives Reminders) *</label>
+                                        <input type="email" id="finalEmail" required placeholder="student@student.usm.my"
+                                            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm focus:outline-none focus:border-usm-gold">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">Supervisor Name (Type to Auto-Sync)</label>
+                                        <input type="text" id="finalSvName" list="staffPpsmList" placeholder="Type or select Staff PPSM name..."
+                                            oninput="syncDirectoryEmail('staff', 'finalSvName', 'finalSvEmail', 'finalSvSyncBadge')"
+                                            onchange="syncDirectoryEmail('staff', 'finalSvName', 'finalSvEmail', 'finalSvSyncBadge')"
+                                            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm focus:outline-none focus:border-usm-gold">
+                                    </div>
+                                    <div>
+                                        <div class="flex items-center justify-between gap-2 mb-1.5">
+                                            <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300">Supervisor Email (CC Reminders)</label>
+                                            <span id="finalSvSyncBadge" class="hidden text-[10.5px] font-bold text-emerald-700 dark:text-emerald-300 bg-emerald-100 dark:bg-emerald-500/20 px-2 py-0.5 rounded-full"><i class="fa-solid fa-check mr-1"></i>Synced</span>
+                                        </div>
+                                        <input type="email" id="finalSvEmail" placeholder="supervisor@usm.my"
+                                            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm focus:outline-none focus:border-usm-gold">
+                                    </div>
+                                    <div class="md:col-span-2 space-y-2">
+                                        <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300">Final Submission Deadline *</label>
+                                        <div class="flex flex-wrap items-center gap-3">
+                                            <input type="date" id="finalDeadline" required
+                                                class="w-full md:w-1/2 px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm focus:outline-none focus:border-usm-gold">
+                                            <div class="flex flex-wrap items-center gap-1.5">
+                                                <button type="button" onclick="applyQuickDeadline(null, 'finalDeadline', 30)" class="px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-usm-gold transition cursor-pointer">+30d</button>
+                                                <button type="button" onclick="applyQuickDeadline(null, 'finalDeadline', 60)" class="px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-usm-gold transition cursor-pointer">+60d</button>
+                                                <button type="button" onclick="applyQuickDeadline(null, 'finalDeadline', 90)" class="px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-usm-gold transition cursor-pointer">+90d</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">Corrected Thesis Title *</label>
+                                    <input type="text" id="finalThesisTitle" required placeholder="Final approved thesis title"
+                                        class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm focus:outline-none focus:border-usm-gold">
+                                </div>
+                            </div>
+                            <button type="submit" id="addFinalBtn"
+                                class="w-full py-3.5 px-6 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:brightness-110 text-white font-bold text-sm shadow-lg shadow-blue-600/20 transition cursor-pointer disabled:opacity-60 flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-rocket"></i>
+                                <span>Start Final Submission Tracking</span>
+                            </button>
+                        </form>
+                    </div>
+                </section>
+
+                <!-- ==================== VIEW 5: EXTERNAL EXAMINERS DIRECTORY ==================== -->
+                <section id="view-dir-external" class="view-section hidden animate-fade-in space-y-5 max-w-5xl">
+                    <!-- Quick Add External Examiner Card -->
+                    <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+                        <div class="px-6 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-usm-purple/10 dark:bg-usm-gold/15 text-usm-purple dark:text-usm-gold flex items-center justify-center text-lg">
+                                <i class="fa-solid fa-globe"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-base font-extrabold text-slate-900 dark:text-white">Add External Examiner to Directory</h3>
+                                <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Saved entries sync directly to Google Sheets and appear immediately in name autocomplete.</p>
+                            </div>
+                        </div>
+                        <form id="addExtDirForm" class="p-6 grid grid-cols-1 md:grid-cols-12 gap-4 items-end">
+                            <div class="md:col-span-4">
+                                <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">External Examiner Name *</label>
+                                <input type="text" id="dirExtName" required placeholder="e.g. Prof. Dr. Lim Wei Kiat"
+                                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm focus:outline-none focus:border-usm-gold">
+                            </div>
+                            <div class="md:col-span-4">
+                                <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">Official Email Address *</label>
+                                <input type="email" id="dirExtEmail" required placeholder="examiner@university.edu.my"
+                                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm focus:outline-none focus:border-usm-gold">
+                            </div>
+                            <div class="md:col-span-2">
+                                <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">Institution</label>
+                                <input type="text" id="dirExtInstitution" placeholder="e.g. UM / UKM"
+                                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm focus:outline-none focus:border-usm-gold">
+                            </div>
+                            <div class="md:col-span-2">
+                                <button type="submit" id="addExtDirBtn"
+                                    class="w-full py-2.5 px-4 rounded-xl bg-usm-navy hover:bg-usm-navyLight text-white font-bold text-sm shadow-sm transition cursor-pointer disabled:opacity-60 flex items-center justify-center gap-1.5">
+                                    <i class="fa-solid fa-plus"></i> Add
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Searchable External Directory Table -->
+                    <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+                        <div class="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
+                            <h3 class="text-base font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
+                                <i class="fa-solid fa-address-book text-usm-purple dark:text-usm-gold"></i>
+                                External Examiners Directory
+                            </h3>
+                            <button type="button" onclick="loadData(true)"
+                                class="px-3 py-1.5 rounded-xl text-xs font-bold border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:border-usm-gold transition cursor-pointer flex items-center gap-1.5">
+                                <i class="fa-solid fa-rotate"></i> Sync
+                            </button>
+                        </div>
+                        <div class="px-5 py-3.5 bg-slate-50/80 dark:bg-slate-800/40 border-b border-slate-200 dark:border-slate-800">
+                            <div class="relative max-w-md">
+                                <i class="fa-solid fa-magnifying-glass text-slate-400 text-xs absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                                <input type="text" id="searchExtDir" oninput="renderExternalDirTable()" placeholder="Search name, email, or institution..."
+                                    class="w-full pl-9 pr-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs sm:text-sm text-slate-800 dark:text-slate-100 focus:outline-none focus:border-usm-gold transition">
+                            </div>
+                        </div>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left border-collapse text-sm">
+                                <thead>
+                                    <tr class="bg-slate-50 dark:bg-slate-800/60 text-slate-500 dark:text-slate-400 text-[11px] font-bold uppercase tracking-wider border-b border-slate-200 dark:border-slate-800">
+                                        <th class="py-3.5 px-5 w-[34%]">Name</th>
+                                        <th class="py-3.5 px-5 w-[34%]">Email</th>
+                                        <th class="py-3.5 px-5 w-[18%]">Institution</th>
+                                        <th class="py-3.5 px-5 text-right">Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="extDirTableBody" class="divide-y divide-slate-100 dark:divide-slate-800">
+                                    <tr><td colspan="4" class="py-8 text-center text-xs text-slate-400">Loading directory...</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ==================== VIEW 6: STAFF PPSM DIRECTORY ==================== -->
+                <section id="view-dir-staff" class="view-section hidden animate-fade-in space-y-5 max-w-5xl">
+                    <!-- Quick Add Staff PPSM Card -->
+                    <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+                        <div class="px-6 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-usm-orange/15 text-usm-orange flex items-center justify-center text-lg">
+                                <i class="fa-solid fa-users-gear"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-base font-extrabold text-slate-900 dark:text-white">Add Staff PPSM to Directory</h3>
+                                <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Name, Email, and Role are stored together in the single Staff PPSM sheet for instant type-to-sync.</p>
+                            </div>
+                        </div>
+                        <form id="addStaffDirForm" class="p-6 grid grid-cols-1 md:grid-cols-12 gap-4 items-end">
+                            <div class="md:col-span-4">
+                                <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">Staff Name *</label>
+                                <input type="text" id="dirStaffName" required placeholder="e.g. Dr. Siti Nurhaliza binti Ahmad"
+                                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm focus:outline-none focus:border-usm-gold">
+                            </div>
+                            <div class="md:col-span-4">
+                                <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">USM Email Address *</label>
+                                <input type="email" id="dirStaffEmail" required placeholder="staff@usm.my"
+                                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm focus:outline-none focus:border-usm-gold">
+                            </div>
+                            <div class="md:col-span-2">
+                                <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">Role</label>
+                                <input type="text" id="dirStaffRole" placeholder="e.g. Lecturer"
+                                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm focus:outline-none focus:border-usm-gold">
+                            </div>
+                            <div class="md:col-span-2">
+                                <button type="submit" id="addStaffDirBtn"
+                                    class="w-full py-2.5 px-4 rounded-xl bg-usm-navy hover:bg-usm-navyLight text-white font-bold text-sm shadow-sm transition cursor-pointer disabled:opacity-60 flex items-center justify-center gap-1.5">
+                                    <i class="fa-solid fa-plus"></i> Add
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Searchable Staff PPSM Directory Table -->
+                    <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+                        <div class="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
+                            <h3 class="text-base font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
+                                <i class="fa-solid fa-id-badge text-usm-orange"></i>
+                                Staff PPSM Directory
+                            </h3>
+                            <button type="button" onclick="loadData(true)"
+                                class="px-3 py-1.5 rounded-xl text-xs font-bold border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:border-usm-gold transition cursor-pointer flex items-center gap-1.5">
+                                <i class="fa-solid fa-rotate"></i> Sync
+                            </button>
+                        </div>
+                        <div class="px-5 py-3.5 bg-slate-50/80 dark:bg-slate-800/40 border-b border-slate-200 dark:border-slate-800">
+                            <div class="relative max-w-md">
+                                <i class="fa-solid fa-magnifying-glass text-slate-400 text-xs absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                                <input type="text" id="searchStaffDir" oninput="renderStaffDirTable()" placeholder="Search staff name, email, or role..."
+                                    class="w-full pl-9 pr-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs sm:text-sm text-slate-800 dark:text-slate-100 focus:outline-none focus:border-usm-gold transition">
+                            </div>
+                        </div>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left border-collapse text-sm">
+                                <thead>
+                                    <tr class="bg-slate-50 dark:bg-slate-800/60 text-slate-500 dark:text-slate-400 text-[11px] font-bold uppercase tracking-wider border-b border-slate-200 dark:border-slate-800">
+                                        <th class="py-3.5 px-5 w-[34%]">Name</th>
+                                        <th class="py-3.5 px-5 w-[34%]">Email</th>
+                                        <th class="py-3.5 px-5 w-[18%]">Role</th>
+                                        <th class="py-3.5 px-5 text-right">Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="staffDirTableBody" class="divide-y divide-slate-100 dark:divide-slate-800">
+                                    <tr><td colspan="4" class="py-8 text-center text-xs text-slate-400">Loading directory...</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- DYNAMIC AUTOCOMPLETE DATALISTS -->
+    <datalist id="staffPpsmList"></datalist>
+    <datalist id="extExaminerList"></datalist>
+
+<script>
+    // =========================================================
+    // 1. LIVE GOOGLE APPS SCRIPT BACKEND URL
+    // =========================================================
+    const GAS_URL = "https://script.google.com/macros/s/AKfycbxPeqC7WnYUy9jitw677XcXyJXCKEaIv7zZUfCd118H4helGexDc47_HyCsIjgu_wry/exec";
+
+    // =========================================================
+    // 2. GLOBAL APPLICATION STATE
+    // =========================================================
+    let appData = {
+        initial: [],
+        final: [],
+        externalExaminers: [],
+        staffPPSM: []
+    };
+    const filters = { initial: 'all', final: 'all' };
+    const viewModes = { initial: 'table', final: 'table' };
+    let pendingModalAction = null;
+
+    // =========================================================
+    // 3. DATE, AVATAR, COPY & SANITIZATION HELPERS
+    // =========================================================
+    function getTodayISO() {
+        const d = new Date();
+        return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+
+    function applyQuickDeadline(baseInputId, targetInputId, daysToAdd) {
+        const baseVal = baseInputId ? document.getElementById(baseInputId)?.value : '';
+        const baseDate = baseVal ? parseFlexibleDate(baseVal) : new Date();
+        if (baseInputId && !baseVal && document.getElementById(baseInputId)) {
+            document.getElementById(baseInputId).value = getTodayISO();
+        }
+        const d = new Date(baseDate.getTime());
+        d.setDate(d.getDate() + daysToAdd);
+        const iso = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+        const target = document.getElementById(targetInputId);
+        if (target) {
+            target.value = iso;
+            showToast(`Deadline set to ${formatDisplayDate(iso)} (+${daysToAdd}d)`);
+        }
+    }
+
+    function parseFlexibleDate(dateStr) {
+        if (!dateStr) return null;
+        const raw = String(dateStr).trim();
+        if (/^\d{4}-\d{2}-\d{2}/.test(raw)) {
+            const [y, m, d] = raw.slice(0, 10).split('-').map(Number);
+            return new Date(y, m - 1, d);
+        }
+        let parsed = new Date(raw);
+        if (!isNaN(parsed.getTime())) {
+            parsed.setHours(0, 0, 0, 0);
+            return parsed;
+        }
+        const parts = raw.split('/');
+        if (parts.length === 3) {
+            const d = new Date(Number(parts[2]), Number(parts[1]) - 1, Number(parts[0]));
+            if (!isNaN(d.getTime())) return d;
+        }
+        return null;
+    }
+
+    function formatDisplayDate(dateStr) {
+        if (!dateStr) return '-';
+        const d = parseFlexibleDate(dateStr);
+        if (!d) return String(dateStr);
+        return d.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
+    }
+
+    function getDaysLeft(dateStr) {
+        const d = parseFlexibleDate(dateStr);
+        if (!d) return null;
+        const today = new Date();
+        today.setHours(0, 0, 0, 0);
+        d.setHours(0, 0, 0, 0);
+        return Math.round((d - today) / 86400000);
+    }
+
+    function getInitials(name) {
+        const parts = String(name || '?').replace(/^(Prof\.|Assoc\.|Dr\.|Ir\.|Ts\.|Mr\.|Ms\.)\s*/gi, '').trim().split(/\s+/);
+        if (parts.length >= 2) return (parts[0][0] + parts[1][0]).toUpperCase();
+        return (parts[0] || '?').slice(0, 2).toUpperCase();
+    }
+
+    function escapeHTML(str) {
+        return String(str || '')
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;');
+    }
+
+    function copyTextToClipboard(text) {
+        try {
+            const temp = document.createElement('textarea');
+            temp.value = text;
+            temp.style.position = 'fixed';
+            temp.style.opacity = '0';
+            document.body.appendChild(temp);
+            temp.select();
+            document.execCommand('copy');
+            document.body.removeChild(temp);
+            showToast(`Copied "${text}" to clipboard`);
+        } catch (err) {
+            showToast('Unable to copy text');
+        }
+    }
+
+    function handlePrint() {
+        const dateText = `Printed: ${new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' })}`;
+        document.querySelectorAll('.print-date-label').forEach(el => {
+            el.textContent = dateText;
+        });
+        window.print();
+    }
+
+    function updateOverviewBannerGreeting(username) {
+        const hr = new Date().getHours();
+        const greet = hr < 12 ? 'Good morning' : (hr < 18 ? 'Good afternoon' : 'Good evening');
+        document.getElementById('overviewGreeting').textContent = greet;
+        document.getElementById('overviewUser').textContent = username || 'Admin';
+        const todayLabel = new Date().toLocaleDateString('en-GB', { weekday: 'short', day: '2-digit', month: 'short', year: 'numeric' });
+        document.getElementById('overviewLiveDate').textContent = `${todayLabel} • Automated 30d / 14d / 0d Mail Engine`;
+    }
+
+    // =========================================================
+    // 4. THEME TOGGLE (LIGHT / DARK MODE)
+    // =========================================================
+    function applyTheme(theme) {
+        const html = document.documentElement;
+        const icon = document.getElementById('themeIcon');
+        if (theme === 'dark') {
+            html.classList.add('dark');
+            html.classList.remove('light');
+            icon.className = 'fa-solid fa-sun text-sm';
+        } else {
+            html.classList.remove('dark');
+            html.classList.add('light');
+            icon.className = 'fa-solid fa-moon text-sm';
+        }
+        try { localStorage.setItem('ppsm_theme', theme); } catch (e) {}
+    }
+
+    function toggleTheme() {
+        const isDark = document.documentElement.classList.contains('dark');
+        applyTheme(isDark ? 'light' : 'dark');
+    }
+
+    (function initTheme() {
+        let saved = 'light';
+        try { saved = localStorage.getItem('ppsm_theme') || 'light'; } catch (e) {}
+        applyTheme(saved);
+    })();
+
+    // =========================================================
+    // 5. TOASTS & CUSTOM CONFIRMATION MODAL
+    // =========================================================
+    function showToast(message, iconClass = 'fa-circle-check') {
+        const container = document.getElementById('toast-container');
+        const toast = document.createElement('div');
+        toast.className = 'pointer-events-auto bg-usm-navy dark:bg-slate-800 text-white px-4 py-3 rounded-xl text-xs sm:text-sm font-semibold shadow-2xl border-l-4 border-usm-gold flex items-center gap-2.5 animate-slide-up';
+        toast.innerHTML = `<i class="fa-solid ${iconClass} text-usm-gold"></i><span>${escapeHTML(message)}</span>`;
+        container.appendChild(toast);
+        setTimeout(() => {
+            toast.style.opacity = '0';
+            toast.style.transition = 'opacity 0.25s ease';
+            setTimeout(() => toast.remove(), 260);
+        }, 3400);
+    }
+
+    function openConfirmModal(title, message, onConfirm, isDanger = false) {
+        document.getElementById('modalTitle').textContent = title;
+        document.getElementById('modalMessage').textContent = message;
+        const iconWrap = document.getElementById('modalIconWrap');
+        const icon = document.getElementById('modalIcon');
+        const confirmBtn = document.getElementById('modalConfirmBtn');
+
+        if (isDanger) {
+            iconWrap.className = 'w-11 h-11 rounded-2xl bg-red-100 dark:bg-red-500/20 text-red-600 dark:text-red-400 flex items-center justify-center shrink-0 text-lg';
+            icon.className = 'fa-solid fa-trash-can';
+            confirmBtn.className = 'px-4 py-2.5 rounded-xl text-xs font-bold bg-red-600 hover:bg-red-700 text-white shadow-sm transition cursor-pointer flex items-center gap-1.5';
+        } else {
+            iconWrap.className = 'w-11 h-11 rounded-2xl bg-usm-purple/10 dark:bg-usm-gold/15 text-usm-purple dark:text-usm-gold flex items-center justify-center shrink-0 text-lg';
+            icon.className = 'fa-solid fa-circle-check';
+            confirmBtn.className = 'px-4 py-2.5 rounded-xl text-xs font-bold bg-gradient-to-r from-usm-purple to-usm-navy hover:brightness-110 text-white shadow-sm transition cursor-pointer flex items-center gap-1.5';
+        }
+
+        pendingModalAction = onConfirm;
+        const modal = document.getElementById('confirmModal');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+    }
+
+    function closeModal() {
+        const modal = document.getElementById('confirmModal');
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        pendingModalAction = null;
+    }
+
+    document.getElementById('modalConfirmBtn').addEventListener('click', () => {
+        if (typeof pendingModalAction === 'function') pendingModalAction();
+        closeModal();
+    });
+
+    // =========================================================
+    // 6. AUTHENTICATION
+    // =========================================================
+    function showAppShell(username) {
+        document.getElementById('login-overlay').classList.add('hidden');
+        document.getElementById('login-overlay').classList.remove('flex');
+        document.getElementById('app-container').classList.remove('hidden');
+        document.getElementById('app-container').classList.add('flex');
+
+        document.getElementById('displayUsername').textContent = username;
+        document.getElementById('avatarLetter').textContent = username.charAt(0).toUpperCase();
+        updateOverviewBannerGreeting(username);
+    }
+
+    function logout() {
+        try {
+            sessionStorage.removeItem('isLoggedIn');
+            sessionStorage.removeItem('username');
+        } catch (e) {}
+        appData = { initial: [], final: [], externalExaminers: [], staffPPSM: [] };
+        document.getElementById('app-container').classList.add('hidden');
+        document.getElementById('app-container').classList.remove('flex');
+        document.getElementById('login-overlay').classList.remove('hidden');
+        document.getElementById('login-overlay').classList.add('flex');
+        document.getElementById('loginForm').reset();
+        showToast('Signed out successfully', 'fa-arrow-right-from-bracket');
+    }
+
+    (function checkSession() {
+        try {
+            if (sessionStorage.getItem('isLoggedIn') === 'true') {
+                const u = sessionStorage.getItem('username') || 'Admin';
+                showAppShell(u);
+                switchTab('overview');
+                loadData(false);
+            }
+        } catch (e) {}
+    })();
+
+    document.getElementById('loginForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const user = document.getElementById('loginUser').value.trim();
+        const pass = document.getElementById('loginPass').value;
+        const btn = document.getElementById('loginBtn');
+        const err = document.getElementById('loginError');
+
+        btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i><span>Authenticating...</span>';
+        btn.disabled = true;
+        err.classList.add('hidden');
+
+        try {
+            const res = await fetch(`${GAS_URL}?action=login&username=${encodeURIComponent(user)}&password=${encodeURIComponent(pass)}`);
+            const result = await res.json();
+            if (result.success) {
+                try {
+                    sessionStorage.setItem('isLoggedIn', 'true');
+                    sessionStorage.setItem('username', user);
+                } catch (storageErr) {}
+                const d = result.data || {};
+                appData = {
+                    initial: Array.isArray(d.initial) ? d.initial : [],
+                    final: Array.isArray(d.final) ? d.final : [],
+                    externalExaminers: Array.isArray(d.externalExaminers) ? d.externalExaminers : (Array.isArray(d.externalDirectory) ? d.externalDirectory : []),
+                    staffPPSM: Array.isArray(d.staffPPSM) ? d.staffPPSM : (Array.isArray(d.staffDirectory) ? d.staffDirectory : [])
+                };
+                showAppShell(user);
+                switchTab('overview');
+                renderAll();
+                showToast(`Welcome back, ${user}`);
+            } else {
+                err.innerHTML = '<i class="fa-solid fa-circle-exclamation mr-1"></i>Incorrect User ID or Password.';
+                err.classList.remove('hidden');
+            }
+        } catch (error) {
+            err.innerHTML = '<i class="fa-solid fa-wifi mr-1"></i>Connection error. Please check your internet or Web App URL.';
+            err.classList.remove('hidden');
+        } finally {
+            btn.innerHTML = '<i class="fa-solid fa-right-to-bracket"></i><span>Sign In to Dashboard</span>';
+            btn.disabled = false;
+        }
+    });
+
+    // =========================================================
+    // 7. SIDEBAR NAVIGATION, QUICK TABS & MOBILE DRAWER
+    // =========================================================
+    function toggleSidebar(forceState) {
+        const sidebar = document.getElementById('sidebar');
+        const backdrop = document.getElementById('sidebar-backdrop');
+        const isClosed = sidebar.classList.contains('-translate-x-full');
+        const shouldOpen = typeof forceState === 'boolean' ? forceState : isClosed;
+
+        if (shouldOpen) {
+            sidebar.classList.remove('-translate-x-full');
+            backdrop.classList.remove('hidden');
+        } else {
+            sidebar.classList.add('-translate-x-full');
+            backdrop.classList.add('hidden');
+        }
+    }
+
+    function switchTab(tabId) {
+        document.querySelectorAll('.view-section').forEach(sec => sec.classList.add('hidden'));
+        const activeView = document.getElementById('view-' + tabId);
+        if (activeView) activeView.classList.remove('hidden');
+
+        // Update Sidebar Active State
+        document.querySelectorAll('.nav-item').forEach(btn => {
+            const isMatch = btn.dataset.tab === tabId;
+            const countBadge = btn.querySelector('.nav-count');
+            const icon = btn.querySelector('i');
+            if (isMatch) {
+                btn.classList.add('bg-white/15', 'text-white', 'border-usm-gold', 'shadow-sm');
+                btn.classList.remove('text-white/75', 'hover:bg-white/10', 'hover:text-white', 'border-transparent');
+                if (icon) icon.classList.add('text-usm-gold');
+                if (countBadge && countBadge.id !== 'badge-urgent-total') {
+                    countBadge.classList.add('bg-usm-gold', 'text-usm-navy');
+                    countBadge.classList.remove('bg-white/15', 'text-white');
+                }
+            } else {
+                btn.classList.remove('bg-white/15', 'text-white', 'border-usm-gold', 'shadow-sm');
+                btn.classList.add('text-white/75', 'hover:bg-white/10', 'hover:text-white', 'border-transparent');
+                if (icon) icon.classList.remove('text-usm-gold');
+                if (countBadge && countBadge.id !== 'badge-urgent-total') {
+                    countBadge.classList.remove('bg-usm-gold', 'text-usm-navy');
+                    countBadge.classList.add('bg-white/15', 'text-white');
+                }
+            }
+        });
+
+        // Update Top Quick Tabs
+        const quickMap = {
+            'overview': 'overview',
+            'dashboard': 'dashboard',
+            'add': 'dashboard',
+            'final-dashboard': 'final-dashboard',
+            'final-add': 'final-dashboard',
+            'dir-external': 'dir-staff',
+            'dir-staff': 'dir-staff'
+        };
+        const activeQuick = quickMap[tabId] || 'overview';
+        document.querySelectorAll('.quick-tab').forEach(qbtn => {
+            if (qbtn.dataset.quicktab === activeQuick) {
+                qbtn.classList.add('bg-white', 'dark:bg-slate-900', 'text-usm-purple', 'dark:text-usm-gold', 'shadow-xs');
+                qbtn.classList.remove('text-slate-600', 'dark:text-slate-300');
+            } else {
+                qbtn.classList.remove('bg-white', 'dark:bg-slate-900', 'text-usm-purple', 'dark:text-usm-gold', 'shadow-xs');
+                qbtn.classList.add('text-slate-600', 'dark:text-slate-300');
+            }
+        });
+
+        const meta = {
+            'overview': ['Pulse Overview', 'Real-time postgraduate thesis intelligence & reminder monitoring'],
+            'dashboard': ['Examiner Evaluation Dashboard', 'Stage 1 • Track external & internal examiner panel deadlines'],
+            'add': ['New Examiner Entry', 'Stage 1 • Initialize thesis evaluation with directory auto-sync'],
+            'final-dashboard': ['Final Submission Dashboard', 'Stage 2 • Track hardbound corrections & graduation clearance'],
+            'final-add': ['New Final Submission Tracker', 'Stage 2 • Schedule automated student & supervisor CC alerts'],
+            'dir-external': ['External Examiners Directory', 'Manage external panel contacts synced with Google Sheets'],
+            'dir-staff': ['Staff PPSM Directory', 'Manage School of Mathematical Sciences academic contacts']
+        };
+        const [title, subtitle] = meta[tabId] || ['Math ThesisPulse', 'School of Mathematical Sciences, USM'];
+        document.getElementById('page-title').textContent = title;
+        document.getElementById('page-subtitle').textContent = subtitle;
+        toggleSidebar(false);
+    }
+
+    function setViewMode(section, mode, btnEl) {
+        viewModes[section] = mode;
+        const wrap = btnEl.parentElement;
+        wrap.querySelectorAll('.view-mode-btn').forEach(b => {
+            b.classList.remove('bg-white', 'dark:bg-slate-900', 'text-usm-navy', 'dark:text-usm-gold', 'shadow-xs');
+            b.classList.add('text-slate-500', 'dark:text-slate-400');
+        });
+        btnEl.classList.add('bg-white', 'dark:bg-slate-900', 'text-usm-navy', 'dark:text-usm-gold', 'shadow-xs');
+        btnEl.classList.remove('text-slate-500', 'dark:text-slate-400');
+
+        if (section === 'initial') {
+            document.getElementById('initialTableWrap').classList.toggle('hidden', mode !== 'table');
+            document.getElementById('initialCardsWrap').classList.toggle('hidden', mode !== 'cards');
+            renderInitialTable();
+        } else {
+            document.getElementById('finalTableWrap').classList.toggle('hidden', mode !== 'table');
+            document.getElementById('finalCardsWrap').classList.toggle('hidden', mode !== 'cards');
+            renderFinalTable();
+        }
+    }
+
+    // =========================================================
+    // 8. EXAMINER TOGGLES & TYPE-TO-SYNC DATALISTS
+    // =========================================================
+    function toggleSecondExternal(forceHide = false) {
+        const container = document.getElementById('ext2Container');
+        const btn = document.getElementById('toggleExt2Btn');
+        const ext2Name = document.getElementById('ext2Name');
+        const ext2Email = document.getElementById('ext2Email');
+        const ext2Badge = document.getElementById('ext2SyncBadge');
+
+        const isHidden = container.classList.contains('hidden');
+        if (!forceHide && isHidden) {
+            container.classList.remove('hidden');
+            btn.textContent = '− Remove 2nd External Examiner';
+            ext2Name.setAttribute('required', 'required');
+            ext2Email.setAttribute('required', 'required');
+        } else {
+            container.classList.add('hidden');
+            btn.textContent = '+ Add 2nd External Examiner';
+            ext2Name.value = '';
+            ext2Email.value = '';
+            ext2Name.removeAttribute('required');
+            ext2Email.removeAttribute('required');
+            if (ext2Badge) ext2Badge.classList.add('hidden');
+        }
+    }
+
+    function toggleSecondInternal(forceHide = false) {
+        const container = document.getElementById('int2Container');
+        const btn = document.getElementById('toggleInt2Btn');
+        const int2Name = document.getElementById('int2Name');
+        const int2Email = document.getElementById('int2Email');
+        const int2Badge = document.getElementById('int2SyncBadge');
+
+        const isHidden = container.classList.contains('hidden');
+        if (!forceHide && isHidden) {
+            container.classList.remove('hidden');
+            btn.textContent = '− Remove 2nd Internal Examiner';
+        } else {
+            container.classList.add('hidden');
+            btn.textContent = '+ Add 2nd Internal Examiner';
+            int2Name.value = '';
+            int2Email.value = '';
+            if (int2Badge) int2Badge.classList.add('hidden');
+        }
+    }
+
+    function populateDirectoryDatalists() {
+        const extList = appData.externalExaminers || [];
+        const staffList = appData.staffPPSM || [];
+
+        const extDatalist = document.getElementById('extExaminerList');
+        if (extDatalist) {
+            extDatalist.innerHTML = extList.map(item =>
+                `<option value="${escapeHTML(item.name)}">${escapeHTML(item.email)}${item.institution ? ' • ' + escapeHTML(item.institution) : ''}</option>`
+            ).join('');
+        }
+
+        const staffDatalist = document.getElementById('staffPpsmList');
+        if (staffDatalist) {
+            staffDatalist.innerHTML = staffList.map(item =>
+                `<option value="${escapeHTML(item.name)}">${escapeHTML(item.email)}${item.role ? ' • ' + escapeHTML(item.role) : ''}</option>`
+            ).join('');
+        }
+    }
+
+    function syncDirectoryEmail(dirType, nameInputId, emailInputId, badgeId) {
+        const nameVal = (document.getElementById(nameInputId)?.value || '').trim().toLowerCase();
+        const emailEl = document.getElementById(emailInputId);
+        const badgeEl = document.getElementById(badgeId);
+        if (!emailEl) return;
+
+        const list = dirType === 'external' ? (appData.externalExaminers || []) : (appData.staffPPSM || []);
+        const match = nameVal ? list.find(item => String(item.name || '').trim().toLowerCase() === nameVal) : null;
+
+        if (match && match.email) {
+            emailEl.value = match.email;
+            if (badgeEl) badgeEl.classList.remove('hidden');
+        } else {
+            if (badgeEl) badgeEl.classList.add('hidden');
+        }
+    }
+
+    function resetAllSyncBadges() {
+        ['ext1SyncBadge', 'ext2SyncBadge', 'int1SyncBadge', 'int2SyncBadge', 'finalSvSyncBadge'].forEach(id => {
+            const el = document.getElementById(id);
+            if (el) el.classList.add('hidden');
+        });
+    }
+
+    // =========================================================
+    // 9. DATA LOADING, FILTERING, SORTING & RENDERING
+    // =========================================================
+    async function loadData(notify = false) {
+        const syncIcon = document.getElementById('topSyncIcon');
+        if (syncIcon) syncIcon.classList.add('fa-spin');
+        try {
+            const res = await fetch(GAS_URL);
+            const data = await res.json();
+            appData = {
+                initial: Array.isArray(data.initial) ? data.initial : [],
+                final: Array.isArray(data.final) ? data.final : [],
+                externalExaminers: Array.isArray(data.externalExaminers) ? data.externalExaminers : (Array.isArray(data.externalDirectory) ? data.externalDirectory : []),
+                staffPPSM: Array.isArray(data.staffPPSM) ? data.staffPPSM : (Array.isArray(data.staffDirectory) ? data.staffDirectory : [])
+            };
+            renderAll();
+            if (notify) showToast('Database synced with Google Sheets', 'fa-arrows-rotate');
+        } catch (err) {
+            showToast('Failed to sync with Google Sheets', 'fa-circle-exclamation');
+        } finally {
+            if (syncIcon) syncIcon.classList.remove('fa-spin');
+        }
+    }
+
+    function setFilter(type, value, btnEl) {
+        filters[type] = value;
+        const container = btnEl.parentElement;
+        container.querySelectorAll('.pill-btn').forEach(p => {
+            p.classList.remove('bg-usm-navy', 'text-white', 'border-usm-navy');
+            p.classList.add('bg-white', 'dark:bg-slate-900', 'text-slate-600', 'dark:text-slate-300', 'border-slate-200', 'dark:border-slate-700');
+        });
+        btnEl.classList.add('bg-usm-navy', 'text-white', 'border-usm-navy');
+        btnEl.classList.remove('bg-white', 'dark:bg-slate-900', 'text-slate-600', 'dark:text-slate-300', 'border-slate-200', 'dark:border-slate-700');
+
+        if (type === 'initial') renderInitialTable();
+        else renderFinalTable();
+    }
+
+    function getCountdownPill(dateStr, isDone) {
+        if (isDone) return '';
+        const days = getDaysLeft(dateStr);
+        if (days === null) return '';
+        if (days < 0) {
+            return `<span class="print-badge inline-flex items-center gap-1 mt-1.5 px-2 py-0.5 rounded-md text-[10.5px] font-bold bg-red-100 dark:bg-red-500/20 text-red-700 dark:text-red-300"><i class="fa-solid fa-triangle-exclamation text-[9px]"></i>Overdue by ${Math.abs(days)}d</span>`;
+        }
+        if (days === 0) {
+            return `<span class="print-badge inline-flex items-center gap-1 mt-1.5 px-2 py-0.5 rounded-md text-[10.5px] font-bold bg-red-100 dark:bg-red-500/20 text-red-700 dark:text-red-300"><i class="fa-solid fa-bell text-[9px]"></i>Due Today</span>`;
+        }
+        if (days <= 14) {
+            return `<span class="print-badge inline-flex items-center gap-1 mt-1.5 px-2 py-0.5 rounded-md text-[10.5px] font-bold bg-amber-100 dark:bg-amber-500/20 text-amber-800 dark:text-amber-300"><i class="fa-solid fa-clock text-[9px]"></i>Due in ${days}d</span>`;
+        }
+        return `<span class="print-badge inline-flex items-center gap-1 mt-1.5 px-2 py-0.5 rounded-md text-[10.5px] font-bold bg-emerald-100 dark:bg-emerald-500/20 text-emerald-800 dark:text-emerald-300"><i class="fa-regular fa-calendar-check text-[9px]"></i>${days}d remaining</span>`;
+    }
+
+    function getStatusBadge(status) {
+        if (status === 'Submitted') {
+            return `<span class="print-badge inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-100 dark:bg-emerald-500/20 text-emerald-800 dark:text-emerald-300"><i class="fa-solid fa-circle-check text-[10px]"></i>Submitted</span>`;
+        }
+        if (status === 'Completed') {
+            return `<span class="print-badge inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-blue-100 dark:bg-blue-500/20 text-blue-800 dark:text-blue-300"><i class="fa-solid fa-graduation-cap text-[10px]"></i>Completed</span>`;
+        }
+        return `<span class="print-badge inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-100 dark:bg-amber-500/20 text-amber-800 dark:text-amber-300"><i class="fa-solid fa-hourglass-half text-[10px]"></i>Pending</span>`;
+    }
+
+    function updateRing(circleId, pct) {
+        const el = document.getElementById(circleId);
+        if (!el) return;
+        const circumference = 2 * Math.PI * 48; // ~301.59
+        const offset = circumference - (pct / 100) * circumference;
+        el.style.strokeDashoffset = offset.toFixed(2);
+    }
+
+    function updateStats() {
+        const init = appData.initial || [];
+        const initDone = init.filter(r => r.status === 'Submitted').length;
+        const initPending = init.length - initDone;
+        const initUrgent = init.filter(r => r.status !== 'Submitted' && getDaysLeft(r.deadline) !== null && getDaysLeft(r.deadline) <= 14).length;
+        const initPct = init.length ? Math.round((initDone / init.length) * 100) : 0;
+
+        document.getElementById('badge-initial').textContent = initPending;
+        document.getElementById('init-stat-total').textContent = init.length;
+        document.getElementById('init-stat-pending').textContent = initPending;
+        document.getElementById('init-stat-urgent').textContent = initUrgent;
+        document.getElementById('init-stat-done').textContent = initDone;
+        document.getElementById('init-progress-text').textContent = `${initPct}%`;
+        document.getElementById('init-progress-bar').style.width = `${initPct}%`;
+
+        const fin = appData.final || [];
+        const finDone = fin.filter(r => r.status === 'Completed').length;
+        const finPending = fin.length - finDone;
+        const finUrgent = fin.filter(r => r.status !== 'Completed' && getDaysLeft(r.deadline) !== null && getDaysLeft(r.deadline) <= 14).length;
+        const finPct = fin.length ? Math.round((finDone / fin.length) * 100) : 0;
+
+        document.getElementById('badge-final').textContent = finPending;
+        document.getElementById('final-stat-total').textContent = fin.length;
+        document.getElementById('final-stat-pending').textContent = finPending;
+        document.getElementById('final-stat-urgent').textContent = finUrgent;
+        document.getElementById('final-stat-done').textContent = finDone;
+        document.getElementById('final-progress-text').textContent = `${finPct}%`;
+        document.getElementById('final-progress-bar').style.width = `${finPct}%`;
+
+        const extCount = (appData.externalExaminers || []).length;
+        const staffCount = (appData.staffPPSM || []).length;
+        document.getElementById('badge-dir-ext').textContent = extCount;
+        document.getElementById('badge-dir-staff').textContent = staffCount;
+
+        // Overview Command Center KPIs & Rings
+        const totalUrgent = initUrgent + finUrgent;
+        document.getElementById('badge-urgent-total').textContent = totalUrgent;
+        document.getElementById('ov-total-all').textContent = init.length + fin.length;
+        document.getElementById('ov-pending-all').textContent = initPending + finPending;
+        document.getElementById('ov-urgent-all').textContent = totalUrgent;
+        document.getElementById('ov-done-all').textContent = initDone + finDone;
+
+        document.getElementById('ring-stage1-pct').textContent = `${initPct}%`;
+        document.getElementById('ring-stage1-sub').textContent = `${initDone} / ${init.length} evaluated`;
+        updateRing('ring-stage1', initPct);
+
+        document.getElementById('ring-stage2-pct').textContent = `${finPct}%`;
+        document.getElementById('ring-stage2-sub').textContent = `${finDone} / ${fin.length} cleared`;
+        updateRing('ring-stage2', finPct);
+
+        document.getElementById('ov-dir-ext').textContent = extCount;
+        document.getElementById('ov-dir-staff').textContent = staffCount;
+    }
+
+    function renderOverviewRadar() {
+        const container = document.getElementById('overviewRadarList');
+        const pendingInit = (appData.initial || [])
+            .filter(r => r.status !== 'Submitted')
+            .map(r => ({ ...r, stage: 'initial', stageLabel: 'Stage 1 • Examiners', nextStatus: 'Submitted', days: getDaysLeft(r.deadline) }));
+        const pendingFinal = (appData.final || [])
+            .filter(r => r.status !== 'Completed')
+            .map(r => ({ ...r, stage: 'final', stageLabel: 'Stage 2 • Final Thesis', nextStatus: 'Completed', days: getDaysLeft(r.deadline) }));
+
+        const combined = [...pendingInit, ...pendingFinal].sort((a, b) => {
+            const da = a.days === null ? 99999 : a.days;
+            const db = b.days === null ? 99999 : b.days;
+            return da - db;
+        }).slice(0, 7);
+
+        if (!combined.length) {
+            container.innerHTML = `
+                <div class="p-10 text-center space-y-2">
+                    <div class="w-12 h-12 mx-auto rounded-2xl bg-emerald-100 dark:bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 flex items-center justify-center text-xl">
+                        <i class="fa-solid fa-check-double"></i>
+                    </div>
+                    <div class="text-sm font-extrabold text-slate-800 dark:text-white">All Clear!</div>
+                    <p class="text-xs text-slate-500 dark:text-slate-400">There are no pending deadlines across Stage 1 or Stage 2 right now.</p>
+                </div>`;
+            return;
+        }
+
+        container.innerHTML = combined.map(item => {
+            const stageColor = item.stage === 'initial'
+                ? 'bg-usm-purple/10 dark:bg-purple-500/20 text-usm-purple dark:text-purple-300'
+                : 'bg-blue-100 dark:bg-blue-500/20 text-blue-700 dark:text-blue-300';
+            const btnStyle = item.stage === 'initial'
+                ? 'bg-usm-navy hover:bg-usm-navyLight'
+                : 'bg-blue-600 hover:bg-blue-700';
+
+            return `
+                <div class="px-5 py-4 hover:bg-slate-50/90 dark:hover:bg-slate-800/40 transition flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div class="min-w-0">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold uppercase tracking-wide ${stageColor}">${item.stageLabel}</span>
+                            <span class="font-bold text-sm text-slate-900 dark:text-white truncate">${escapeHTML(item.name)}</span>
+                        </div>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 line-clamp-1">${escapeHTML(item.thesisTitle || 'No title provided')}</p>
+                        <div class="flex flex-wrap items-center gap-2 mt-1">
+                            <span class="font-mono text-[11px] font-bold text-slate-600 dark:text-slate-300">Due: ${formatDisplayDate(item.deadline)}</span>
+                            ${getCountdownPill(item.deadline, false)}
+                        </div>
+                    </div>
+                    <div class="shrink-0">
+                        <button type="button" onclick="requestStatusUpdate(${item.row}, '${item.stage}', '${item.nextStatus}')"
+                            class="px-3 py-1.5 rounded-xl text-xs font-bold ${btnStyle} text-white shadow-xs transition cursor-pointer whitespace-nowrap flex items-center gap-1.5">
+                            <i class="fa-solid fa-check"></i>
+                            <span>${item.stage === 'initial' ? 'Evaluated' : 'Completed'}</span>
+                        </button>
+                    </div>
+                </div>`;
+        }).join('');
+    }
+
+    function applySort(rows, sortMode, doneStatus) {
+        const list = [...rows];
+        if (sortMode === 'urgent') {
+            list.sort((a, b) => {
+                const aDone = a.status === doneStatus ? 1 : 0;
+                const bDone = b.status === doneStatus ? 1 : 0;
+                if (aDone !== bDone) return aDone - bDone;
+                const da = getDaysLeft(a.deadline);
+                const db = getDaysLeft(b.deadline);
+                return (da === null ? 99999 : da) - (db === null ? 99999 : db);
+            });
+        } else if (sortMode === 'az') {
+            list.sort((a, b) => String(a.name || '').localeCompare(String(b.name || '')));
+        }
+        return list;
+    }
+
+    function renderInitialTable() {
+        const q = document.getElementById('searchInitial').value.trim().toLowerCase();
+        const sortMode = document.getElementById('sortInitial')?.value || 'default';
+        const f = filters.initial;
+        const tbody = document.getElementById('initialTableBody');
+        const cardsWrap = document.getElementById('initialCardsWrap');
+
+        let rows = (appData.initial || []).filter(r => {
+            const haystack = `${r.name} ${r.thesisTitle} ${r.extName} ${r.ext2Name || ''} ${r.int1Name} ${r.int2Name}`.toLowerCase();
+            if (!haystack.includes(q)) return false;
+            if (f === 'Pending') return r.status !== 'Submitted';
+            if (f === 'Submitted') return r.status === 'Submitted';
+            if (f === 'Urgent') {
+                const d = getDaysLeft(r.deadline);
+                return r.status !== 'Submitted' && d !== null && d <= 14;
+            }
+            return true;
+        });
+
+        rows = applySort(rows, sortMode, 'Submitted');
+
+        if (!rows.length) {
+            const emptyMsg = `No matching examiner records found.`;
+            tbody.innerHTML = `<tr><td colspan="5" class="py-12 text-center text-xs sm:text-sm text-slate-400 dark:text-slate-500"><i class="fa-regular fa-folder-open text-2xl block mb-2 opacity-60"></i>${emptyMsg}</td></tr>`;
+            cardsWrap.innerHTML = `<div class="col-span-full py-12 text-center text-xs sm:text-sm text-slate-400 dark:text-slate-500"><i class="fa-regular fa-folder-open text-2xl block mb-2 opacity-60"></i>${emptyMsg}</div>`;
+            return;
+        }
+
+        // Render Table Rows
+        tbody.innerHTML = rows.map(row => {
+            const isDone = row.status === 'Submitted';
+            const actionHTML = !isDone
+                ? `<button type="button" onclick="requestStatusUpdate(${row.row}, 'initial', 'Submitted')"
+                    class="px-3 py-1.5 rounded-xl text-xs font-bold bg-usm-navy hover:bg-usm-navyLight text-white shadow-xs transition cursor-pointer whitespace-nowrap flex items-center gap-1.5">
+                    <i class="fa-solid fa-check"></i><span>Mark Evaluated</span>
+                   </button>`
+                : `<span class="inline-flex items-center gap-1 text-xs font-bold text-emerald-600 dark:text-emerald-400"><i class="fa-solid fa-circle-check"></i> Done</span>`;
+
+            let exList = `<ul class="space-y-1 text-xs text-slate-700 dark:text-slate-300">
+                <li><span class="inline-block px-1.5 py-0.5 rounded bg-usm-gold/20 text-usm-navy dark:text-usm-gold font-extrabold text-[10px] mr-1.5">EXT 1</span>${escapeHTML(row.extName || '-')}</li>`;
+            if (row.ext2Name) exList += `<li><span class="inline-block px-1.5 py-0.5 rounded bg-usm-gold/20 text-usm-navy dark:text-usm-gold font-extrabold text-[10px] mr-1.5">EXT 2</span>${escapeHTML(row.ext2Name)}</li>`;
+            if (row.int1Name) exList += `<li><span class="inline-block px-1.5 py-0.5 rounded bg-usm-purple/15 dark:bg-purple-500/20 text-usm-purple dark:text-purple-300 font-extrabold text-[10px] mr-1.5">INT 1</span>${escapeHTML(row.int1Name)}</li>`;
+            if (row.int2Name) exList += `<li><span class="inline-block px-1.5 py-0.5 rounded bg-usm-purple/15 dark:bg-purple-500/20 text-usm-purple dark:text-purple-300 font-extrabold text-[10px] mr-1.5">INT 2</span>${escapeHTML(row.int2Name)}</li>`;
+            exList += `</ul>`;
+
+            return `<tr class="hover:bg-slate-50/80 dark:hover:bg-slate-800/40 transition">
+                <td class="py-4 px-5 align-top">
+                    <div class="font-bold text-slate-900 dark:text-white text-sm">${escapeHTML(row.name)}</div>
+                    <div class="text-xs text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">${escapeHTML(row.thesisTitle || 'No title provided')}</div>
+                </td>
+                <td class="py-4 px-5 align-top whitespace-nowrap">
+                    <div class="text-xs text-slate-500 dark:text-slate-400">Sent: ${formatDisplayDate(row.subDate)}</div>
+                    <div class="font-mono text-xs font-bold text-slate-800 dark:text-slate-200 mt-0.5">Due: ${formatDisplayDate(row.deadline)}</div>
+                    ${getCountdownPill(row.deadline, isDone)}
+                </td>
+                <td class="py-4 px-5 align-top">${exList}</td>
+                <td class="py-4 px-5 align-top">${getStatusBadge(row.status)}</td>
+                <td class="py-4 px-5 align-top">${actionHTML}</td>
+            </tr>`;
+        }).join('');
+
+        // Render Creative Card Grid
+        cardsWrap.innerHTML = rows.map(row => {
+            const isDone = row.status === 'Submitted';
+            const examiners = [
+                row.extName ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-usm-gold/15 text-usm-navy dark:text-usm-gold text-[11px] font-semibold"><strong class="text-[9.5px]">EXT 1</strong> ${escapeHTML(row.extName)}</span>` : '',
+                row.ext2Name ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-usm-gold/15 text-usm-navy dark:text-usm-gold text-[11px] font-semibold"><strong class="text-[9.5px]">EXT 2</strong> ${escapeHTML(row.ext2Name)}</span>` : '',
+                row.int1Name ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-usm-purple/10 dark:bg-purple-500/20 text-usm-purple dark:text-purple-300 text-[11px] font-semibold"><strong class="text-[9.5px]">INT 1</strong> ${escapeHTML(row.int1Name)}</span>` : '',
+                row.int2Name ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-usm-purple/10 dark:bg-purple-500/20 text-usm-purple dark:text-purple-300 text-[11px] font-semibold"><strong class="text-[9.5px]">INT 2</strong> ${escapeHTML(row.int2Name)}</span>` : ''
+            ].filter(Boolean).join('');
+
+            return `
+                <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-md hover:border-usm-gold/60 transition flex flex-col justify-between gap-4">
+                    <div class="space-y-3">
+                        <div class="flex items-start justify-between gap-2">
+                            <div class="flex items-center gap-3 min-w-0">
+                                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-usm-purple to-usm-navy text-white font-extrabold text-xs flex items-center justify-center shrink-0">
+                                    ${escapeHTML(getInitials(row.name))}
+                                </div>
+                                <div class="min-w-0">
+                                    <div class="font-extrabold text-sm text-slate-900 dark:text-white truncate">${escapeHTML(row.name)}</div>
+                                    <div class="font-mono text-[11px] text-slate-500 dark:text-slate-400">Due: ${formatDisplayDate(row.deadline)}</div>
+                                </div>
+                            </div>
+                            ${getStatusBadge(row.status)}
+                        </div>
+                        <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed line-clamp-2">${escapeHTML(row.thesisTitle || 'No title provided')}</p>
+                        <div class="flex flex-wrap gap-1.5">${examiners}</div>
+                    </div>
+                    <div class="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2">
+                        <div>${getCountdownPill(row.deadline, isDone) || `<span class="text-[11px] font-semibold text-slate-400">Sent ${formatDisplayDate(row.subDate)}</span>`}</div>
+                        ${!isDone
+                            ? `<button type="button" onclick="requestStatusUpdate(${row.row}, 'initial', 'Submitted')" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-usm-navy hover:bg-usm-navyLight text-white transition cursor-pointer"><i class="fa-solid fa-check mr-1"></i>Evaluated</button>`
+                            : `<span class="text-xs font-bold text-emerald-600 dark:text-emerald-400"><i class="fa-solid fa-circle-check mr-1"></i>Done</span>`}
+                    </div>
+                </div>`;
+        }).join('');
+    }
+
+    function renderFinalTable() {
+        const q = document.getElementById('searchFinal').value.trim().toLowerCase();
+        const sortMode = document.getElementById('sortFinal')?.value || 'default';
+        const f = filters.final;
+        const tbody = document.getElementById('finalTableBody');
+        const cardsWrap = document.getElementById('finalCardsWrap');
+
+        let rows = (appData.final || []).filter(r => {
+            const haystack = `${r.name} ${r.email} ${r.svEmail} ${r.thesisTitle}`.toLowerCase();
+            if (!haystack.includes(q)) return false;
+            if (f === 'Pending') return r.status !== 'Completed';
+            if (f === 'Completed') return r.status === 'Completed';
+            if (f === 'Urgent') {
+                const d = getDaysLeft(r.deadline);
+                return r.status !== 'Completed' && d !== null && d <= 14;
+            }
+            return true;
+        });
+
+        rows = applySort(rows, sortMode, 'Completed');
+
+        if (!rows.length) {
+            const emptyMsg = `No matching final submission records found.`;
+            tbody.innerHTML = `<tr><td colspan="4" class="py-12 text-center text-xs sm:text-sm text-slate-400 dark:text-slate-500"><i class="fa-solid fa-graduation-cap text-2xl block mb-2 opacity-60"></i>${emptyMsg}</td></tr>`;
+            cardsWrap.innerHTML = `<div class="col-span-full py-12 text-center text-xs sm:text-sm text-slate-400 dark:text-slate-500"><i class="fa-solid fa-graduation-cap text-2xl block mb-2 opacity-60"></i>${emptyMsg}</div>`;
+            return;
+        }
+
+        // Render Table Rows
+        tbody.innerHTML = rows.map(row => {
+            const isDone = row.status === 'Completed';
+            const actionHTML = !isDone
+                ? `<button type="button" onclick="requestStatusUpdate(${row.row}, 'final', 'Completed')"
+                    class="px-3 py-1.5 rounded-xl text-xs font-bold bg-blue-600 hover:bg-blue-700 text-white shadow-xs transition cursor-pointer whitespace-nowrap flex items-center gap-1.5">
+                    <i class="fa-solid fa-check"></i><span>Mark Completed</span>
+                   </button>`
+                : `<span class="inline-flex items-center gap-1 text-xs font-bold text-blue-600 dark:text-blue-400"><i class="fa-solid fa-circle-check"></i> Done</span>`;
+
+            return `<tr class="hover:bg-slate-50/80 dark:hover:bg-slate-800/40 transition">
+                <td class="py-4 px-5 align-top">
+                    <div class="font-bold text-slate-900 dark:text-white text-sm">${escapeHTML(row.name)}</div>
+                    <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                        ${escapeHTML(row.email || '')} ${row.svEmail ? `• <span class="font-semibold text-slate-700 dark:text-slate-300">CC:</span> ${escapeHTML(row.svEmail)}` : ''}
+                    </div>
+                    <div class="text-xs text-slate-500 dark:text-slate-400 mt-1.5 italic leading-relaxed">${escapeHTML(row.thesisTitle || 'No title provided')}</div>
+                </td>
+                <td class="py-4 px-5 align-top whitespace-nowrap">
+                    <div class="font-mono text-xs font-bold text-slate-800 dark:text-slate-200">Due: ${formatDisplayDate(row.deadline)}</div>
+                    ${getCountdownPill(row.deadline, isDone)}
+                </td>
+                <td class="py-4 px-5 align-top">${getStatusBadge(row.status)}</td>
+                <td class="py-4 px-5 align-top">${actionHTML}</td>
+            </tr>`;
+        }).join('');
+
+        // Render Creative Card Grid
+        cardsWrap.innerHTML = rows.map(row => {
+            const isDone = row.status === 'Completed';
+            return `
+                <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-md hover:border-blue-400/60 transition flex flex-col justify-between gap-4">
+                    <div class="space-y-3">
+                        <div class="flex items-start justify-between gap-2">
+                            <div class="flex items-center gap-3 min-w-0">
+                                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-600 to-indigo-700 text-white font-extrabold text-xs flex items-center justify-center shrink-0">
+                                    ${escapeHTML(getInitials(row.name))}
+                                </div>
+                                <div class="min-w-0">
+                                    <div class="font-extrabold text-sm text-slate-900 dark:text-white truncate">${escapeHTML(row.name)}</div>
+                                    <div class="font-mono text-[11px] text-slate-500 dark:text-slate-400">Due: ${formatDisplayDate(row.deadline)}</div>
+                                </div>
+                            </div>
+                            ${getStatusBadge(row.status)}
+                        </div>
+                        <p class="text-xs text-slate-600 dark:text-slate-300 italic leading-relaxed line-clamp-2">${escapeHTML(row.thesisTitle || 'No title provided')}</p>
+                        <div class="text-[11px] text-slate-500 dark:text-slate-400 space-y-1">
+                            <div class="truncate"><i class="fa-regular fa-envelope mr-1.5 text-blue-500"></i>${escapeHTML(row.email || '-')}</div>
+                            ${row.svEmail ? `<div class="truncate"><i class="fa-solid fa-user-tie mr-1.5 text-usm-gold"></i>CC: ${escapeHTML(row.svEmail)}</div>` : ''}
+                        </div>
+                    </div>
+                    <div class="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2">
+                        <div>${getCountdownPill(row.deadline, isDone) || `<span class="text-[11px] font-semibold text-blue-500">Cleared</span>`}</div>
+                        ${!isDone
+                            ? `<button type="button" onclick="requestStatusUpdate(${row.row}, 'final', 'Completed')" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-blue-600 hover:bg-blue-700 text-white transition cursor-pointer"><i class="fa-solid fa-check mr-1"></i>Completed</button>`
+                            : `<span class="text-xs font-bold text-blue-600 dark:text-blue-400"><i class="fa-solid fa-graduation-cap mr-1"></i>Done</span>`}
+                    </div>
+                </div>`;
+        }).join('');
+    }
+
+    function renderExternalDirTable() {
+        const q = document.getElementById('searchExtDir').value.trim().toLowerCase();
+        const tbody = document.getElementById('extDirTableBody');
+        const list = appData.externalExaminers || [];
+        const rows = list.filter(item =>
+            `${item.name} ${item.email} ${item.institution || ''}`.toLowerCase().includes(q)
+        );
+
+        if (!rows.length) {
+            tbody.innerHTML = `<tr><td colspan="4" class="py-10 text-center text-xs sm:text-sm text-slate-400 dark:text-slate-500">No external examiners found in directory.</td></tr>`;
+            return;
+        }
+
+        tbody.innerHTML = rows.map(item => {
+            const idx = list.indexOf(item);
+            const safeEmailArg = escapeHTML(item.email).replace(/'/g, "\\'");
+            return `
+                <tr class="hover:bg-slate-50/80 dark:hover:bg-slate-800/40 transition">
+                    <td class="py-3.5 px-5">
+                        <div class="flex items-center gap-3">
+                            <div class="w-8 h-8 rounded-lg bg-usm-purple/10 dark:bg-usm-gold/15 text-usm-purple dark:text-usm-gold font-extrabold text-[11px] flex items-center justify-center shrink-0">
+                                ${escapeHTML(getInitials(item.name))}
+                            </div>
+                            <span class="font-bold text-slate-900 dark:text-white text-sm">${escapeHTML(item.name)}</span>
+                        </div>
+                    </td>
+                    <td class="py-3.5 px-5 text-xs sm:text-sm text-slate-600 dark:text-slate-300">
+                        <button type="button" onclick="copyTextToClipboard('${safeEmailArg}')" title="Copy email"
+                            class="inline-flex items-center gap-1.5 hover:text-usm-purple dark:hover:text-usm-gold transition cursor-pointer">
+                            <span>${escapeHTML(item.email)}</span>
+                            <i class="fa-regular fa-copy text-[11px] opacity-60"></i>
+                        </button>
+                    </td>
+                    <td class="py-3.5 px-5 text-xs sm:text-sm text-slate-500 dark:text-slate-400">${escapeHTML(item.institution || '-')}</td>
+                    <td class="py-3.5 px-5 text-right whitespace-nowrap">
+                        <button type="button" onclick="requestDeleteDirectory('external', ${idx})"
+                            class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-red-50 dark:bg-red-500/15 text-red-600 dark:text-red-400 hover:bg-red-600 hover:text-white dark:hover:bg-red-600 dark:hover:text-white transition cursor-pointer inline-flex items-center gap-1">
+                            <i class="fa-solid fa-trash-can text-[11px]"></i> Delete
+                        </button>
+                    </td>
+                </tr>
+            `;
+        }).join('');
+    }
+
+    function renderStaffDirTable() {
+        const q = document.getElementById('searchStaffDir').value.trim().toLowerCase();
+        const tbody = document.getElementById('staffDirTableBody');
+        const list = appData.staffPPSM || [];
+        const rows = list.filter(item =>
+            `${item.name} ${item.email} ${item.role || ''}`.toLowerCase().includes(q)
+        );
+
+        if (!rows.length) {
+            tbody.innerHTML = `<tr><td colspan="4" class="py-10 text-center text-xs sm:text-sm text-slate-400 dark:text-slate-500">No Staff PPSM records found in directory.</td></tr>`;
+            return;
+        }
+
+        tbody.innerHTML = rows.map(item => {
+            const idx = list.indexOf(item);
+            const safeEmailArg = escapeHTML(item.email).replace(/'/g, "\\'");
+            return `
+                <tr class="hover:bg-slate-50/80 dark:hover:bg-slate-800/40 transition">
+                    <td class="py-3.5 px-5">
+                        <div class="flex items-center gap-3">
+                            <div class="w-8 h-8 rounded-lg bg-usm-orange/15 text-usm-orange font-extrabold text-[11px] flex items-center justify-center shrink-0">
+                                ${escapeHTML(getInitials(item.name))}
+                            </div>
+                            <span class="font-bold text-slate-900 dark:text-white text-sm">${escapeHTML(item.name)}</span>
+                        </div>
+                    </td>
+                    <td class="py-3.5 px-5 text-xs sm:text-sm text-slate-600 dark:text-slate-300">
+                        <button type="button" onclick="copyTextToClipboard('${safeEmailArg}')" title="Copy email"
+                            class="inline-flex items-center gap-1.5 hover:text-usm-orange transition cursor-pointer">
+                            <span>${escapeHTML(item.email)}</span>
+                            <i class="fa-regular fa-copy text-[11px] opacity-60"></i>
+                        </button>
+                    </td>
+                    <td class="py-3.5 px-5 text-xs sm:text-sm text-slate-500 dark:text-slate-400">${escapeHTML(item.role || '-')}</td>
+                    <td class="py-3.5 px-5 text-right whitespace-nowrap">
+                        <button type="button" onclick="requestDeleteDirectory('staff', ${idx})"
+                            class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-red-50 dark:bg-red-500/15 text-red-600 dark:text-red-400 hover:bg-red-600 hover:text-white dark:hover:bg-red-600 dark:hover:text-white transition cursor-pointer inline-flex items-center gap-1">
+                            <i class="fa-solid fa-trash-can text-[11px]"></i> Delete
+                        </button>
+                    </td>
+                </tr>
+            `;
+        }).join('');
+    }
+
+    function renderAll() {
+        updateStats();
+        renderOverviewRadar();
+        renderInitialTable();
+        renderFinalTable();
+        renderExternalDirTable();
+        renderStaffDirTable();
+        populateDirectoryDatalists();
+    }
+
+    // =========================================================
+    // 10. OPTIMISTIC STATUS & DIRECTORY UPDATES
+    // =========================================================
+    function requestDeleteDirectory(dirType, index) {
+        const isExternal = dirType === 'external';
+        const list = isExternal ? (appData.externalExaminers || []) : (appData.staffPPSM || []);
+        const target = list[index];
+        if (!target) return;
+
+        const dirLabel = isExternal ? 'External Examiners' : 'Staff PPSM';
+        const sheetType = isExternal ? 'externalExaminer' : 'staffPPSM';
+
+        openConfirmModal(
+            'Remove Directory Entry?',
+            `Remove "${target.name}" (${target.email}) from the ${dirLabel} directory?`,
+            async () => {
+                const deletedRow = target.row;
+                list.splice(index, 1);
+                if (deletedRow) {
+                    list.forEach(item => {
+                        if (item.row && item.row > deletedRow) item.row -= 1;
+                    });
+                }
+                renderAll();
+                showToast(`Removed "${target.name}" from ${dirLabel}`, 'fa-trash-can');
+
+                try {
+                    await fetch(GAS_URL, {
+                        method: 'POST',
+                        mode: 'no-cors',
+                        body: JSON.stringify({
+                            type: sheetType,
+                            action: 'delete',
+                            row: deletedRow,
+                            name: target.name,
+                            email: target.email
+                        })
+                    });
+                    setTimeout(() => loadData(false), 1500);
+                } catch (err) {
+                    showToast('Network warning: Click Sync to verify deletion.', 'fa-circle-exclamation');
+                }
+            },
+            true
+        );
+    }
+
+    function requestStatusUpdate(rowNum, type, newStatus) {
+        const list = appData[type] || [];
+        const target = list.find(item => item.row === rowNum);
+        const studentLabel = target ? target.name : 'this student';
+
+        openConfirmModal(
+            `Mark as ${newStatus}?`,
+            `Finalize "${studentLabel}" as ${newStatus}? Automated email reminders for this student will stop immediately.`,
+            async () => {
+                if (target) target.status = newStatus;
+                renderAll();
+                showToast(`Marked as ${newStatus} — syncing to Google Sheets`);
+
+                try {
+                    await fetch(GAS_URL, {
+                        method: 'POST',
+                        mode: 'no-cors',
+                        body: JSON.stringify({ action: 'update', type: type, row: rowNum, status: newStatus })
+                    });
+                } catch (err) {
+                    showToast('Network warning: Please click Sync to verify save.', 'fa-circle-exclamation');
+                }
+            },
+            false
+        );
+    }
+
+    // =========================================================
+    // 11. ADD FORMS (STAGE 1, STAGE 2 & DIRECTORIES)
+    // =========================================================
+    document.getElementById('addInitialForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const btn = document.getElementById('addInitialBtn');
+        const ext1NameVal = document.getElementById('ext1Name').value.trim();
+        const ext1EmailVal = document.getElementById('ext1Email').value.trim();
+        const payload = {
+            type: 'initial',
+            action: 'add',
+            name: document.getElementById('name').value.trim(),
+            thesisTitle: document.getElementById('thesisTitle').value.trim(),
+            subDate: document.getElementById('subDate').value,
+            deadline: document.getElementById('deadline').value,
+            extName: ext1NameVal,
+            extEmail: ext1EmailVal,
+            ext1Name: ext1NameVal,
+            ext1Email: ext1EmailVal,
+            ext2Name: document.getElementById('ext2Name').value.trim(),
+            ext2Email: document.getElementById('ext2Email').value.trim(),
+            int1Name: document.getElementById('int1Name').value.trim(),
+            int1Email: document.getElementById('int1Email').value.trim(),
+            int2Name: document.getElementById('int2Name').value.trim(),
+            int2Email: document.getElementById('int2Email').value.trim()
+        };
+
+        btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i><span>Saving to Google Sheets...</span>';
+        btn.disabled = true;
+        try {
+            await fetch(GAS_URL, {
+                method: 'POST',
+                mode: 'no-cors',
+                body: JSON.stringify(payload)
+            });
+            e.target.reset();
+            toggleSecondExternal(true);
+            toggleSecondInternal(true);
+            resetAllSyncBadges();
+            showToast('New examiner tracking record added');
+            setTimeout(() => {
+                btn.innerHTML = '<i class="fa-solid fa-paper-plane"></i><span>Initialize Record &amp; Start Automated Reminders</span>';
+                btn.disabled = false;
+                switchTab('dashboard');
+                loadData(false);
+            }, 1500);
+        } catch (err) {
+            showToast('Error saving record. Please try again.', 'fa-circle-exclamation');
+            btn.innerHTML = '<i class="fa-solid fa-paper-plane"></i><span>Initialize Record &amp; Start Automated Reminders</span>';
+            btn.disabled = false;
+        }
+    });
+
+    document.getElementById('addFinalForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const btn = document.getElementById('addFinalBtn');
+        const payload = {
+            type: 'final',
+            action: 'add',
+            name: document.getElementById('finalName').value.trim(),
+            email: document.getElementById('finalEmail').value.trim(),
+            svEmail: document.getElementById('finalSvEmail').value.trim(),
+            thesisTitle: document.getElementById('finalThesisTitle').value.trim(),
+            deadline: document.getElementById('finalDeadline').value
+        };
+
+        btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i><span>Saving to Google Sheets...</span>';
+        btn.disabled = true;
+        try {
+            await fetch(GAS_URL, {
+                method: 'POST',
+                mode: 'no-cors',
+                body: JSON.stringify(payload)
+            });
+            e.target.reset();
+            resetAllSyncBadges();
+            showToast('New final submission tracker added');
+            setTimeout(() => {
+                btn.innerHTML = '<i class="fa-solid fa-rocket"></i><span>Start Final Submission Tracking</span>';
+                btn.disabled = false;
+                switchTab('final-dashboard');
+                loadData(false);
+            }, 1500);
+        } catch (err) {
+            showToast('Error saving record. Please try again.', 'fa-circle-exclamation');
+            btn.innerHTML = '<i class="fa-solid fa-rocket"></i><span>Start Final Submission Tracking</span>';
+            btn.disabled = false;
+        }
+    });
+
+    document.getElementById('addExtDirForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const btn = document.getElementById('addExtDirBtn');
+        const name = document.getElementById('dirExtName').value.trim();
+        const email = document.getElementById('dirExtEmail').value.trim();
+        const institution = document.getElementById('dirExtInstitution').value.trim();
+
+        appData.externalExaminers.push({ row: appData.externalExaminers.length + 2, name, email, institution });
+        renderAll();
+        e.target.reset();
+        showToast(`Added "${name}" to External Examiners directory`);
+
+        btn.disabled = true;
+        try {
+            await fetch(GAS_URL, {
+                method: 'POST',
+                mode: 'no-cors',
+                body: JSON.stringify({ type: 'externalExaminer', action: 'add', name, email, institution })
+            });
+            setTimeout(() => loadData(false), 1500);
+        } catch (err) {
+            showToast('Network warning: Click Sync to verify directory save.', 'fa-circle-exclamation');
+        } finally {
+            btn.disabled = false;
+        }
+    });
+
+    document.getElementById('addStaffDirForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const btn = document.getElementById('addStaffDirBtn');
+        const name = document.getElementById('dirStaffName').value.trim();
+        const email = document.getElementById('dirStaffEmail').value.trim();
+        const role = document.getElementById('dirStaffRole').value.trim();
+
+        appData.staffPPSM.push({ row: appData.staffPPSM.length + 2, name, email, role });
+        renderAll();
+        e.target.reset();
+        showToast(`Added "${name}" to Staff PPSM directory`);
+
+        btn.disabled = true;
+        try {
+            await fetch(GAS_URL, {
+                method: 'POST',
+                mode: 'no-cors',
+                body: JSON.stringify({ type: 'staffPPSM', action: 'add', name, email, role })
+            });
+            setTimeout(() => loadData(false), 1500);
+        } catch (err) {
+            showToast('Network warning: Click Sync to verify directory save.', 'fa-circle-exclamation');
+        } finally {
+            btn.disabled = false;
+        }
+    });
+
+    // =========================================================
+    // 12. CSV EXPORT
+    // =========================================================
+    function exportCSV(type) {
+        try {
+            const list = appData[type] || [];
+            if (!list.length) {
+                showToast('No records available to export', 'fa-circle-exclamation');
+                return;
+            }
+            const headers = type === 'initial'
+                ? ['Student', 'Thesis Title', 'Sent Date', 'Deadline', 'External Examiner 1', 'External Examiner 2', 'Internal 1', 'Internal 2', 'Status']
+                : ['Student', 'Student Email', 'Supervisor CC', 'Thesis Title', 'Final Deadline', 'Status'];
+
+            const rows = list.map(r => type === 'initial'
+                ? [r.name, r.thesisTitle, r.subDate, r.deadline, r.extName, r.ext2Name || '', r.int1Name, r.int2Name, r.status]
+                : [r.name, r.email, r.svEmail, r.thesisTitle, r.deadline, r.status]
+            );
+
+            const csv = [headers, ...rows]
+                .map(row => row.map(v => `"${String(v || '').replace(/"/g, '""')}"`).join(','))
+                .join('\n');
+
+            const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = `Math_ThesisPulse_${type}_tracking_${getTodayISO()}.csv`;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+            showToast(`Exported ${type} report to CSV`, 'fa-file-csv');
+        } catch (err) {
+            showToast('Unable to export CSV in this environment', 'fa-circle-exclamation');
+        }
+    }
+</script>
+</body>
+</html>
